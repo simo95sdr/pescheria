@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pescheria</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3a5b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-piena-512.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:linear-gradient(#1a6796,#0f4a72 55%,#08304c) fixed;color:#fff;font:19px/1.45 system-ui,-apple-system,Roboto,sans-serif;text-align:center}
+main{width:100%;max-width:380px}
+img{display:block;margin:0 auto 18px;border-radius:30px;box-shadow:0 8px 26px #0006}
+h1{margin:0 0 8px;font-size:34px;line-height:1.1}
+p{margin:0 0 22px}
+[hidden]{display:none!important}
+button,a.tasto{display:block;width:100%;padding:17px 18px;border:0;border-radius:16px;background:#ff7a5c;color:#1b0f0a;font:700 20px/1.2 system-ui,-apple-system,Roboto,sans-serif;text-decoration:none;cursor:pointer}
+a.tasto.chiaro{margin-top:14px;background:#ffffff1f;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#guida{margin:22px 0 0;font-size:17px;color:#d5e8f1}
+</style>
+</head>
+<body>
+<main>
+<img src="icona-192.png" width="132" height="132" alt="">
+<h1>Pescheria</h1>
+<p id="testo" role="status">Mettila sulla schermata Home: tocchi il pesce e si apre il gestionale.</p>
+<button id="installa" type="button" hidden>Installa sul telefono</button>
+<a id="apri" class="tasto chiaro" href="https://claude.ai/artifact/KrMMPNjQF3KP7a9Vha9QF7">Apri il gestionale</a>
+<p id="guida">Se non vedi il tasto Installa: tocca i tre puntini ⋮ in alto a destra, poi <b>Aggiungi a schermata Home</b> e <b>Installa</b>.</p>
+</main>
+<script>
+// Questa pagina contiene solo l'icona e il collegamento. I dati restano nel gestionale, che è privato.
+const GESTIONALE='https://claude.ai/artifact/KrMMPNjQF3KP7a9Vha9QF7';
+const PAGINE=['oggi','banco','cassa','ordini'];
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),pagina=q.get('apri');
+const dove=GESTIONALE+(PAGINE.includes(pagina)&&pagina!='oggi'?'#'+pagina:'');
+const daIcona=q.has('apri')||matchMedia('(display-mode: standalone)').matches;
+$('apri').href=dove;
+
+// aperta dalla Home: va subito al gestionale. Se poi si torna indietro resta il tasto, così non si rimane bloccati
+function mostraTasto(){$('testo').textContent='Tocca per riaprire il gestionale.';$('apri').classList.remove('chiaro')}
+if(daIcona){
+  $('installa').hidden=$('guida').hidden=true;
+  let tornato=performance.getEntriesByType('navigation')[0]?.type=='back_forward';
+  try{tornato=tornato||!!sessionStorage.getItem('aperto');sessionStorage.setItem('aperto','1')}catch{}
+  if(tornato)mostraTasto();
+  else{$('testo').textContent='Apro il gestionale…';location.href=dove;setTimeout(mostraTasto,2500)}
+  addEventListener('pageshow',e=>{if(e.persisted)mostraTasto()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)mostraTasto()});
+}else{
+  let invito;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();invito=e;$('installa').hidden=false;$('guida').hidden=true});
+  $('installa').onclick=async()=>{if(!invito)return;invito.prompt();const s=await invito.userChoice;invito=null;$('installa').hidden=true;if(s.outcome!='accepted')$('guida').hidden=false};
+  addEventListener('appinstalled',()=>{$('installa').hidden=$('guida').hidden=true;$('testo').textContent='Fatto: trovi Pescheria sulla schermata Home.'});
+}
+</script>
+</body>
+</html>

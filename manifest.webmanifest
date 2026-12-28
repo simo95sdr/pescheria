@@ -1,0 +1,22 @@
+{
+  "name": "Gestionale pescheria",
+  "short_name": "Pescheria",
+  "description": "Apre il gestionale della pescheria",
+  "lang": "it",
+  "start_url": "./?apri=oggi",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3a5b",
+  "theme_color": "#0b3a5b",
+  "icons": [
+    {"src": "icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icona-piena-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Cartellini", "url": "./?apri=banco", "icons": [{"src": "tasto-cartellini.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Incasso", "url": "./?apri=cassa", "icons": [{"src": "tasto-incasso.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Ordini", "url": "./?apri=ordini", "icons": [{"src": "tasto-ordini.png", "sizes": "192x192", "type": "image/png"}]}
+  ]
+}
