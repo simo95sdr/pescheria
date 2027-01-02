@@ -1,0 +1,834 @@
+[
+{
+"f": "scomber-scombrus",
+"s": "Scomber scombrus",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Scomber_scombrus.jpg"
+},
+{
+"f": "mullus-surmuletus",
+"s": "Mullus surmuletus",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Mullus_surmuletus.jpg"
+},
+{
+"f": "solea-solea",
+"s": "Solea solea",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Solea_solea_1.jpg"
+},
+{
+"f": "pleuronectes-platessa",
+"s": "Pleuronectes platessa",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Pleuronectes_platessa.jpg"
+},
+{
+"f": "platichthys-flesus",
+"s": "Platichthys flesus",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Platichthys_flesus_1.jpg"
+},
+{
+"f": "raja-clavata",
+"s": "Raja clavata",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Raja_clavata_(juv).jpg"
+},
+{
+"f": "scyliorhinus-canicula",
+"s": "Scyliorhinus canicula",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Scyliorhinus_canicula.jpg"
+},
+{
+"f": "loligo-vulgaris",
+"s": "Loligo vulgaris",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Loligo_vulgaris.jpg"
+},
+{
+"f": "sepia-officinalis",
+"s": "Sepia officinalis",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Sepia_officinalis_(aquarium).jpg"
+},
+{
+"f": "cancer-pagurus",
+"s": "Cancer pagurus",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Cancer_pagurus.jpg"
+},
+{
+"f": "sprattus-sprattus",
+"s": "Sprattus sprattus",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Sprattus_sprattus.jpg"
+},
+{
+"f": "dicentrarchus-labrax",
+"s": "Dicentrarchus labrax",
+"a": "M. Jerez Tallón, GLORiA",
+"t": "MIT",
+"l": "https://github.com/Tech4DLab/GLORiA-Dataset/blob/main/LICENSE.txt",
+"p": "https://github.com/Tech4DLab/GLORiA-Dataset"
+},
+{
+"f": "sparus-aurata",
+"s": "Sparus aurata",
+"a": "M. Jerez Tallón, GLORiA",
+"t": "MIT",
+"l": "https://github.com/Tech4DLab/GLORiA-Dataset/blob/main/LICENSE.txt",
+"p": "https://github.com/Tech4DLab/GLORiA-Dataset"
+},
+{
+"f": "argyrosomus-regius",
+"s": "Argyrosomus regius",
+"a": "M. Jerez Tallón, GLORiA",
+"t": "MIT",
+"l": "https://github.com/Tech4DLab/GLORiA-Dataset/blob/main/LICENSE.txt",
+"p": "https://github.com/Tech4DLab/GLORiA-Dataset"
+},
+{
+"f": "thunnus-alalunga",
+"s": "Thunnus alalunga",
+"a": "Hugues Evano, Ifremer",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Thon_germon_(Thunnus_alalunga)_(Ifremer_00764-87615).jpg"
+},
+{
+"f": "cyprinus-carpio",
+"s": "Cyprinus carpio",
+"a": "George Chernilevsky",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Cyprinus_carpio_2008_G1_(cropped).jpg"
+},
+{
+"f": "sarda-sarda",
+"s": "Sarda sarda",
+"a": "Etrusko25",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Sarda_sarda_1.jpg"
+},
+{
+"f": "pagellus-bogaraveo",
+"s": "Pagellus bogaraveo",
+"a": "Isabelle Cheret, Ifremer",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Dorade_rose_(Pagellus_bogaraveo)_(Ifremer_00710-82225).jpg"
+},
+{
+"f": "coryphaena-hippurus",
+"s": "Coryphaena hippurus",
+"a": "Nick Tobler",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Common_Dolphinfish,_Bali_Sea,_Bali,_ID_imported_from_iNaturalist_photo_540579538_(cropped).jpg"
+},
+{
+"f": "pomatomus-saltatrix",
+"s": "Pomatomus saltatrix",
+"a": "NOAA, SEFSC Pascagoula",
+"t": "pubblico dominio",
+"l": "",
+"p": "https://commons.wikimedia.org/wiki/File:Fish4397_-_Flickr_-_NOAA_Photo_Library.jpg"
+},
+{
+"f": "lichia-amia",
+"s": "Lichia amia",
+"a": "F. H. Van der Bank",
+"t": "uso libero",
+"l": "",
+"p": "https://commons.wikimedia.org/wiki/File:Lichia_amia.jpg"
+},
+{
+"f": "dicentrarchus-punctatus",
+"s": "Dicentrarchus punctatus",
+"a": "Anatolij Michailov",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Dicentrarchus_punctatus_1.jpg"
+},
+{
+"f": "salvelinus-alpinus",
+"s": "Salvelinus alpinus",
+"a": "Alison Copeland",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Salvelinus_alpinus_311639131.jpg"
+},
+{
+"f": "seriola-dumerili",
+"s": "Seriola dumerili",
+"a": "NOAA Photo Library",
+"t": "CC BY 2.0",
+"l": "https://creativecommons.org/licenses/by/2.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Seriola_dumerili_-_Sanc2431.jpg"
+},
+{
+"f": "sarpa-salpa",
+"s": "Sarpa salpa",
+"a": "Diego Delso, delso.photo",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Salema_(Sarpa_salpa),_Catania,_Sicilia,_Italia,_2025-04-04,_DD_90.jpg"
+},
+{
+"f": "oblada-melanura",
+"s": "Oblada melanura",
+"a": "Diego Delso, delso.photo",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Oblada_(Oblada_melanura),_%C4%8Airkewwa,_Malta,_Malta,_2021-08-24,_DD_26.jpg"
+},
+{
+"f": "diplodus-sargus",
+"s": "Diplodus sargus",
+"a": "Diego Delso, delso.photo",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Sargo_com%C3%BAn_(Diplodus_sargus),_Madeira,_Portugal,_2019-05-31,_DD_29.jpg"
+},
+{
+"f": "diplodus-vulgaris",
+"s": "Diplodus vulgaris",
+"a": "Diego Delso, delso.photo",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Mojarra_(Diplodus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-31,_DD_20.jpg"
+},
+{
+"f": "diplodus-puntazzo",
+"s": "Diplodus puntazzo",
+"a": "Julien Renoult",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Diplodus_puntazzo_87357945.jpg"
+},
+{
+"f": "epinephelus-marginatus",
+"s": "Epinephelus marginatus",
+"a": "Diego Delso, delso.photo",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Mero_(Epinephelus_marginatus),_Madeira,_Portugal,_2019-05-31,_DD_24.jpg"
+},
+{
+"f": "boops-boops",
+"s": "Boops boops",
+"a": "Diego Delso, delso.photo",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Boga_(Boops_boops),_franja_marina_Teno-Rasca,_Tenerife,_Espa%C3%B1a,_2022-01-08,_DD_99.jpg"
+},
+{
+"f": "mugil-cephalus",
+"s": "Mugil cephalus",
+"a": "Diego Delso, delso.photo",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:M%C3%BAjol_(Mugil_cephalus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2021-09-09,_DD_25.jpg"
+},
+{
+"f": "chelon-labrosus",
+"s": "Chelon labrosus",
+"a": "Roberto Pillon",
+"t": "CC BY 3.0",
+"l": "https://creativecommons.org/licenses/by/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Chelon_labrosus.jpg"
+},
+{
+"f": "scorpaena-scrofa",
+"s": "Scorpaena scrofa",
+"a": "Vicmicallef",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Red_Scorpionfish.jpg"
+},
+{
+"f": "lophius-piscatorius",
+"s": "Lophius piscatorius",
+"a": "felixmeyer_bfw",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Lophius_piscatorius_Norway.jpg"
+},
+{
+"f": "spondyliosoma-cantharus",
+"s": "Spondyliosoma cantharus",
+"a": "Roberto Merciai",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Spondyliosoma_cantharum.png"
+},
+{
+"f": "scophthalmus-maximus",
+"s": "Scophthalmus maximus",
+"a": "Luc Viatour, lucnix.be",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Psetta_maxima_Luc_Viatour.jpg"
+},
+{
+"f": "sardina-pilchardus",
+"s": "Sardina pilchardus",
+"a": "margherita_bg",
+"t": "CC0",
+"l": "https://creativecommons.org/publicdomain/zero/1.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Sardina_pilchardus_Italy.jpg"
+},
+{
+"f": "trachurus-trachurus",
+"s": "Trachurus trachurus",
+"a": "Julien Renoult",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Trachurus_trachurus_France_1.jpg"
+},
+{
+"f": "lithognathus-mormyrus",
+"s": "Lithognathus mormyrus",
+"a": "Marrabbio2",
+"t": "CC BY 3.0",
+"l": "https://creativecommons.org/licenses/by/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Mormora.jpg"
+},
+{
+"f": "pagrus-pagrus",
+"s": "Pagrus pagrus",
+"a": "Etrusko25",
+"t": "pubblico dominio",
+"l": "",
+"p": "https://commons.wikimedia.org/wiki/File:Pagrus_pagrus_20-10-06.jpg"
+},
+{
+"f": "dentex-dentex",
+"s": "Dentex dentex",
+"a": "Michael Bommerer",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Dentex_dentex_Canary.jpg"
+},
+{
+"f": "buccinum-undatum",
+"s": "Buccinum undatum",
+"a": "Susan Marley",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://www.inaturalist.org/photos/184226431"
+},
+{
+"f": "salmo-salar",
+"s": "Salmo salar",
+"a": "William W. Hartley",
+"t": "pubblico dominio",
+"l": "",
+"p": "https://commons.wikimedia.org/wiki/File:Atlantischer_Lachs.jpg"
+},
+{
+"f": "oncorhynchus-mykiss",
+"s": "Oncorhynchus mykiss",
+"a": "Liquid Art",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Rainbow_Trout_(Oncorhynchus_mykiss)_(cropped).jpg"
+},
+{
+"f": "coregonus-lavaretus",
+"s": "Coregonus lavaretus",
+"a": "Apple2000",
+"t": "CC BY 3.0",
+"l": "https://creativecommons.org/licenses/by/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Coregonus_lavaretus_maraena_1.jpg"
+},
+{
+"f": "anguilla-anguilla",
+"s": "Anguilla anguilla",
+"a": "GerardM",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Anguilla_anguilla.jpg"
+},
+{
+"f": "perca-fluviatilis",
+"s": "Perca fluviatilis",
+"a": "Gilles San Martin",
+"t": "CC BY-SA 2.0",
+"l": "https://creativecommons.org/licenses/by-sa/2.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Perca_fluviatilis_-_Perche_commune_-_European_perch_(cropped).jpg"
+},
+{
+"f": "oreochromis-niloticus",
+"s": "Oreochromis niloticus",
+"a": "Germano Roberto Schüür",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg"
+},
+{
+"f": "esox-lucius",
+"s": "Esox lucius",
+"a": "Jik jik",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Esox_lucius_ZOO_1.jpg"
+},
+{
+"f": "crangon-crangon",
+"s": "Crangon crangon",
+"a": "Holger Krisp",
+"t": "CC BY 3.0",
+"l": "https://creativecommons.org/licenses/by/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Crangon_crangon_Sandgarnele.jpg"
+},
+{
+"f": "aristaeomorpha-foliacea",
+"s": "Aristaeomorpha foliacea",
+"a": "Wang J.P.",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://www.inaturalist.org/photos/346696181"
+},
+{
+"f": "callinectes-sapidus",
+"s": "Callinectes sapidus",
+"a": "Children's Museum of Indianapolis",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:The_Childrens_Museum_of_Indianapolis_-_Atlantic_blue_crab.jpg"
+},
+{
+"f": "homarus-gammarus",
+"s": "Homarus gammarus",
+"a": "H. Zell",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Homarus_gammarus_03.JPG"
+},
+{
+"f": "maja-squinado",
+"s": "Maja squinado",
+"a": "Govern de les Illes Balears",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Maja_squinado.jpg"
+},
+{
+"f": "chionoecetes-opilio",
+"s": "Chionoecetes opilio",
+"a": "Takaaki Nishioka",
+"t": "CC BY-SA 2.0",
+"l": "https://creativecommons.org/licenses/by-sa/2.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Chionoecetes_opilio.jpg"
+},
+{
+"f": "crassostrea-gigas",
+"s": "Crassostrea gigas",
+"a": "Guido",
+"t": "CC BY-SA 2.0",
+"l": "https://creativecommons.org/licenses/by-sa/2.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Pacific_oysters.jpg"
+},
+{
+"f": "octopus-vulgaris",
+"s": "Octopus vulgaris",
+"a": "Beckmannjan",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris2.jpg"
+},
+{
+"f": "mytilus-edulis",
+"s": "Mytilus edulis",
+"a": "Rainer Zenz",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Miesmuscheln-2.jpg"
+},
+{
+"f": "ruditapes-philippinarum",
+"s": "Ruditapes philippinarum",
+"a": "autore non indicato",
+"t": "pubblico dominio",
+"l": "",
+"p": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg"
+},
+{
+"f": "pecten-maximus",
+"s": "Pecten maximus",
+"a": "Emanuele Ricciardi",
+"t": "Unsplash",
+"l": "https://unsplash.com/license",
+"p": "https://unsplash.com/photos/fresh-scallops-in-shells-with-roe-on-ice-lr5MEXf8JPc"
+},
+{
+"f": "mercenaria-mercenaria",
+"s": "Mercenaria mercenaria",
+"a": "Ken Hammond, USDA",
+"t": "pubblico dominio",
+"l": "",
+"p": "https://commons.wikimedia.org/wiki/File:LittleNeck_clams_USDA96c1862.jpg"
+},
+{
+"f": "glycymeris-glycymeris",
+"s": "Glycymeris glycymeris",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Glycymeris_glycymeris.jpg"
+},
+{
+"f": "cerastoderma-edule",
+"s": "Cerastoderma edule",
+"a": "Féron Benjamin",
+"t": "CC BY-SA 2.0",
+"l": "https://creativecommons.org/licenses/by-sa/2.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg"
+},
+{
+"f": "placopecten-magellanicus",
+"s": "Placopecten magellanicus",
+"a": "Ambasciata USA a Berlino",
+"t": "pubblico dominio",
+"l": "",
+"p": "https://commons.wikimedia.org/wiki/File:U.S._Scallops_from_Food_Export_Northeast_(27748727477).jpg"
+},
+{
+"f": "donax-trunculus",
+"s": "Donax trunculus",
+"a": "H. Zell",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Donax_trunculus_003.jpg"
+},
+{
+"f": "haliotis-tuberculata",
+"s": "Haliotis tuberculata",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Haliotis_tuberculata_tuberculata.jpg"
+},
+{
+"f": "paracentrotus-lividus",
+"s": "Paracentrotus lividus",
+"a": "Frédéric Ducarme",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Paracentrotus_lividus_profil.JPG"
+},
+{
+"f": "pollicipes-pollicipes",
+"s": "Pollicipes pollicipes",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Pollicipes_pollicipes.jpg"
+},
+{
+"f": "mimachlamys-varia",
+"s": "Mimachlamys varia",
+"a": "Olivier Dugornay, Ifremer",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://image.ifremer.fr/data/00664/77619/"
+},
+{
+"f": "littorina-littorea",
+"s": "Littorina littorea",
+"a": "H. Zell",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Littorina_littorea_02.JPG"
+},
+{
+"f": "paralithodes-camtschaticus",
+"s": "Paralithodes camtschaticus",
+"a": "Michelle Pemberton, Children's Museum of Indianapolis",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:The_Childrens_Museum_of_Indianapolis_-_Alaskan_red_king_crab.jpg"
+},
+{
+"f": "palinurus-elephas",
+"s": "Palinurus elephas",
+"a": "Diego Delso, delso.photo",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Langosta_com%C3%BAn_(Palinurus_elephas),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2023-07-27,_DD_12.jpg"
+},
+{
+"f": "scophthalmus-rhombus",
+"s": "Scophthalmus rhombus",
+"a": "Holger Krisp",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Glattbutt_Scophthalmus_rhombus_1.jpg"
+},
+{
+"f": "zeus-faber",
+"s": "Zeus faber",
+"a": "Kleines.Opossum",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Zeus.faber.jpg"
+},
+{
+"f": "thunnus-albacares",
+"s": "Thunnus albacares",
+"a": "Paul Joseph",
+"t": "CC BY 2.0",
+"l": "https://creativecommons.org/licenses/by/2.0/deed.it",
+"p": "https://www.flickr.com/photos/sashafatcat/3703749932"
+},
+{
+"f": "xiphias-gladius",
+"s": "Xiphias gladius",
+"a": "Hugues Evano, Ifremer",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Espadon_(Xiphias_gladius)_(Ifremer_00764-87622).jpg"
+},
+{
+"f": "engraulis-encrasicolus",
+"s": "Engraulis encrasicolus",
+"a": "Florence Sanchez, Ifremer",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Anchois_commun_(Engraulis_encrasicolus)_(Ifremer_00402-51364).jpg"
+},
+{
+"f": "nephrops-norvegicus",
+"s": "Nephrops norvegicus",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Nephrops_norvegicus.jpg"
+},
+{
+"f": "squilla-mantis",
+"s": "Squilla mantis",
+"a": "autore non indicato",
+"t": "pubblico dominio",
+"l": "",
+"p": "https://commons.wikimedia.org/wiki/File:Squilla_mantis.jpg"
+},
+{
+"f": "ensis-ensis",
+"s": "Ensis ensis",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Ensis_ensis_(Baix_Ebre).jpg"
+},
+{
+"f": "gadus-morhua",
+"s": "Gadus morhua",
+"a": "Wilhelm Thomas Fiege",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Atlantic_Cod,_Atlantischer_Kabeljau_(Gadus_morhua).jpg"
+},
+{
+"f": "merluccius-merluccius",
+"s": "Merluccius merluccius",
+"a": "Fernando Losada Rodríguez",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Merluccius_merluccius.002_-_Aquarium_Finisterrae.JPG"
+},
+{
+"f": "clupea-harengus",
+"s": "Clupea harengus",
+"a": "zakqaryroy",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Clupea_harengus_New_Jersey.jpg"
+},
+{
+"f": "litopenaeus-vannamei",
+"s": "Litopenaeus vannamei",
+"a": "Bai Z",
+"t": "Unsplash",
+"l": "https://unsplash.com/license",
+"p": "https://unsplash.com/photos/a-bucket-full-of-shrimp-sitting-on-top-of-a-table--3JrrX2qHpY"
+},
+{
+"f": "penaeus-monodon",
+"s": "Penaeus monodon",
+"a": "Gineesh Madapparambath",
+"t": "Unsplash",
+"l": "https://unsplash.com/license",
+"p": "https://unsplash.com/photos/a-bunch-of-shrimp-that-are-laying-on-the-ground-x_eKwPeapwU"
+},
+{
+"f": "parapenaeus-longirostris",
+"s": "Parapenaeus longirostris",
+"a": "Isabelle Cheret, Ifremer",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Crevette_rose_du_large_(Parapenaeus_longirostris)_(Ifremer_00682-79444_-_32243).jpg"
+},
+{
+"f": "carcinus-maenas",
+"s": "Carcinus maenas",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas.jpg"
+},
+{
+"f": "trachinus-draco",
+"s": "Trachinus draco",
+"a": "Hans Hillewaert",
+"t": "CC BY-SA 4.0",
+"l": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Trachinus_draco.jpg"
+},
+{
+"f": "bolinus-brandaris",
+"s": "Bolinus brandaris",
+"a": "H. Zell",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Bolinus_brandaris_01.jpg"
+},
+{
+"f": "ruditapes-decussatus",
+"s": "Ruditapes decussatus",
+"a": "H. Zell",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Ruditapes_decussatus_01.jpg"
+},
+{
+"f": "pagellus-erythrinus",
+"s": "Pagellus erythrinus",
+"a": "Isabelle Cheret, Ifremer",
+"t": "CC BY 4.0",
+"l": "https://creativecommons.org/licenses/by/4.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Pageot_commun_(Pagellus_erythrinus)_(Ifremer_00710-82226).jpg"
+},
+{
+"f": "lib-pelerin",
+"s": "Capasanta Pèlerin",
+"a": "autore non indicato",
+"t": "Pixabay",
+"l": "https://pixabay.com/service/license-summary/",
+"p": "https://pixabay.com/photos/mussels-523622/"
+},
+{
+"f": "lib-capesante-label-rouge",
+"s": "Capesante Label Rouge",
+"a": "Manfred Heyde",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Pecten_maximus_Pilgermuschel.jpg"
+},
+{
+"f": "lib-vongole-atlantico",
+"s": "Vongole dell’Atlantico",
+"a": "Charles Chen",
+"t": "Unsplash",
+"l": "https://unsplash.com/license",
+"p": "https://unsplash.com/photos/a-basket-filled-with-fresh-clams-VIepLKCOBWs"
+},
+{
+"f": "lib-gamberi-imperiali",
+"s": "Gamberi imperiali, kuruma ebi",
+"a": "ManojMk Brucelee",
+"t": "Pexels",
+"l": "https://www.pexels.com/license/",
+"p": "https://www.pexels.com/photo/fresh-prawns-in-basket-from-chennai-fishing-market-33202174/"
+},
+{
+"f": "lib-gamberi-rosa",
+"s": "Gamberi rosa cotti",
+"a": "Daniel Klein",
+"t": "Unsplash",
+"l": "https://unsplash.com/license",
+"p": "https://unsplash.com/photos/UNefAhXPvf4"
+},
+{
+"f": "lib-bonito",
+"s": "Bonito del Norte",
+"a": "jules",
+"t": "CC BY 2.0",
+"l": "https://creativecommons.org/licenses/by/2.0/deed.it",
+"p": "https://www.flickr.com/photos/stone-soup/5424109916"
+},
+{
+"f": "lib-reverse-salmon",
+"s": "Reverse Salmon",
+"a": "Caroline Attwood",
+"t": "Unsplash",
+"l": "https://unsplash.com/license",
+"p": "https://unsplash.com/photos/kC9KUtSiflw"
+},
+{
+"f": "lib-kala-beluga",
+"s": "Caviale Kāla Beluga",
+"a": "THOR",
+"t": "CC BY 2.0",
+"l": "https://creativecommons.org/licenses/by/2.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Caviar_spoons.jpg"
+},
+{
+"f": "lib-kala-oscietra",
+"s": "Caviale Kāla Oscietra",
+"a": "T Chu",
+"t": "CC BY 2.0",
+"l": "https://creativecommons.org/licenses/by/2.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Seven_types_of_caviar.jpg"
+},
+{
+"f": "lib-kala-baerii",
+"s": "Caviale Kāla Baerii",
+"a": "raccolta THINGSplus",
+"t": "CC0",
+"l": "https://creativecommons.org/publicdomain/zero/1.0/deed.it",
+"p": "https://things-initiative.org/"
+},
+{
+"f": "lib-kala-transmontanus",
+"s": "Caviale Kāla Transmontanus",
+"a": "raccolta THINGSplus",
+"t": "CC0",
+"l": "https://creativecommons.org/publicdomain/zero/1.0/deed.it",
+"p": "https://things-initiative.org/"
+},
+{
+"f": "ostrea-edulis",
+"s": "Ostrea edulis",
+"a": "H. Zell",
+"t": "CC BY-SA 3.0",
+"l": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+"p": "https://commons.wikimedia.org/wiki/File:Ostrea_edulis_07.jpg"
+}
+]

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Nova Ittica Veneziana, ordina il pesce</title>
+<meta name="description" content="Scegli il pesce, manda l’ordine su WhatsApp e ritiralo al banco, al mercato di Rialto a Venezia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3a5b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nova Ittica Veneziana, mercato di Rialto">
+<meta property="og:description" content="Scegli il pesce, manda l’ordine su WhatsApp e ritiralo al banco.">
+<meta property="og:url" content="https://simo95sdr.github.io/pescheria/shop/">
+<meta property="og:image" content="https://simo95sdr.github.io/pescheria/shop/anteprima.jpg">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" type="image/png" sizes="192x192" href="../icona-192.png">
+<link rel="preload" href="caratteri/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="caratteri/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* I colori sono quelli dei cartellini sul banco: blu, rosso del prezzo, giallo. L'insegna è un nizioleto, la targa dipinta delle calli. */
+@font-face{font-family:Archivo;src:url(caratteri/archivo-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(caratteri/archivo-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Archivo stretto';src:url(caratteri/archivo-stretto-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Nizioleto;src:url(caratteri/stencil.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--mare:#0b3a5b;--rosso:#c4121f;--giallo:#ffd25e;--ghiaccio:#e3f0f6;--ink:#0a2233;--tenue:#4a6271;--linea:#cfdde4;--bordo:#7d99a7;--verde:#0b7a42;--carta:#fff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--carta);color:var(--ink);font:400 17px/1.45 Archivo,system-ui,Roboto,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0}ul{list-style:none}fieldset{border:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1b7fb8;outline-offset:2px}
+h2,.numero{font-family:'Archivo stretto',Archivo,'Arial Narrow',sans-serif;font-weight:800}
+h2{font-size:32px;line-height:1.05}
+
+.muro{background:var(--mare);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 16px 22px;display:grid;justify-items:center;gap:16px;text-align:center}
+.nizioleto{background:#fdfdfb;color:#111;padding:7px;width:min(100%,430px)}
+.nizioleto>div{border:3px solid #111;padding:15px 10px 12px;display:grid;gap:5px}
+.nizioleto h1,.nizioleto p{font-family:Nizioleto,'Stencil Std',Georgia,serif;font-weight:700;text-transform:uppercase;line-height:1.04}
+.nizioleto h1{font-size:clamp(27px,9.1vw,40px);letter-spacing:.03em}.nizioleto h1 span{display:block}
+.nizioleto p{font-size:clamp(15px,4.6vw,20px);letter-spacing:.07em}
+.come{max-width:26em;font-size:18px;line-height:1.4}
+
+#reparti{position:sticky;top:0;z-index:3;background:var(--carta);border-bottom:1px solid var(--linea);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 6px}
+#reparti::-webkit-scrollbar{display:none}
+#reparti a{flex:none;padding:14px 10px 11px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:4px solid transparent;white-space:nowrap}
+#reparti a[aria-current=true]{border-color:var(--rosso)}
+
+.tutto{max-width:1240px;margin:auto}
+main{padding:0 16px}
+.nota{background:var(--giallo);padding:13px 15px;border-radius:4px;margin-top:18px;font-weight:600}
+section{padding-top:30px}
+section>p{color:var(--tenue);margin-top:5px;max-width:34em}
+h3.gruppo{font-size:19px;font-weight:600;margin:26px 0 2px}
+.p{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:6px 14px;padding:16px 0;border-bottom:1px solid var(--linea);align-items:center}
+.p .foto{grid-row:span 2;align-self:start;width:104px;height:78px;border-radius:4px;background:var(--ghiaccio);overflow:hidden;display:grid;place-items:center}.p .nome button{display:block;text-align:left;width:100%}
+.p img{display:block;width:100%;height:100%;object-fit:cover}.p img.disegno{object-fit:contain;padding:9px}
+.p .nome{grid-column:2/-1;align-self:start}.p .nome b{display:block;font-size:18px;line-height:1.25;font-weight:600}.p .nome small{display:block;font-size:15px;line-height:1.35;color:var(--tenue);margin-top:2px}
+.prezzo{white-space:nowrap;font-size:15px;line-height:1.15;color:var(--rosso);font-weight:600}.prezzo .numero{font-size:31px;line-height:1;color:#111;letter-spacing:-.01em}.prezzo i{font:800 21px/1 'Archivo stretto',Archivo,sans-serif;margin-right:3px}.prezzo small{display:block;font-size:15px}.prezzo.lungo .numero{font-size:24px}.prezzo.lungo i{font-size:17px}
+.p.chiedi{grid-template-columns:84px minmax(0,1fr) auto;padding:12px 0}.p.chiedi .foto{width:84px;height:63px;grid-row:auto}.p.chiedi .nome{grid-column:2;align-self:center}.p.chiedi>span{display:none}.p.chiedi img.disegno{padding:7px}
+.nd{font-size:15px;color:var(--tenue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 16px;border-radius:4px;font-weight:600;line-height:1.15;text-align:center;text-decoration:none}
+.metti{border:2px solid var(--mare);color:var(--mare)}
+.conta{display:inline-grid;grid-template-columns:42px 60px 42px;height:46px;border-radius:4px;background:var(--mare);color:#fff;overflow:hidden}
+.conta button{font-size:25px;line-height:1;display:grid;place-items:center}.conta button:focus-visible{outline-offset:-4px;outline-color:var(--giallo)}
+/* toccando la quantità si apre il foglio con tutti i pesi */
+.conta .quanto{position:relative;margin:2px 0;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:17px;font-weight:600;line-height:1;white-space:nowrap;padding-bottom:6px}
+.quanto::after{content:'';position:absolute;left:50%;bottom:7px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--mare);border-bottom:0}
+.conta.larga{grid-template-columns:48px 124px 48px;height:48px;justify-self:start}.larga .quanto{grid-auto-flow:column;justify-content:center;gap:8px;padding:0}.larga .quanto::after{position:static;margin:0}
+
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--carta);color:var(--ink);border-radius:10px 10px 0 0}dialog::backdrop{background:rgba(6,26,40,.62)}
+#quanto .dentro{padding:18px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:14px}#quanto h2{font-size:28px}#quanto .sopra{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#quanto .sopra p{color:var(--tenue);margin-top:3px}
+.chiudi{width:48px;height:48px;flex:none;display:grid;place-items:center;margin:-8px -10px 0 0;border-radius:4px}.chiudi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* la scheda di un prodotto: foto grande, com'è, da dove viene */
+#scheda .grande{position:relative;background:var(--ghiaccio)}#scheda .grande img{display:block;width:100%;height:auto;aspect-ratio:608/418;object-fit:cover}#scheda .grande img.disegno{object-fit:contain;padding:28px}#scheda .chiudi{position:absolute;top:10px;right:10px;margin:0;background:#fff}
+#scheda .corpo{padding:18px 16px 4px;display:grid;gap:11px}#scheda h2{font-size:30px}.gusto{font-size:19px;line-height:1.35;font-weight:600}#scheda .prezzo{color:var(--rosso)}
+.dati{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 18px;margin:4px 0 0;padding-top:14px;border-top:1px solid var(--linea);font-size:16px;line-height:1.35}.dati dt{color:var(--tenue)}.dati dd{margin:0}
+.azione{position:sticky;bottom:0;background:var(--carta);border-top:1px solid var(--linea);margin-top:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between}.azione .btn{flex:1;min-height:50px;background:var(--mare);color:#fff}.azione .conta.larga{flex:none}.azione .nd{font-size:17px}
+#cerca{padding:18px 16px 0}#cerca .scrivi{padding-left:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a6271' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.500'/%3E%3Cpath d='M15.500 15.500 21 21'/%3E%3C/svg%3E") 12px 50%/24px no-repeat}
+#reparti a.lente{padding:12px 8px 9px 10px}.lente svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.linguette{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--mare);border-radius:4px;overflow:hidden}.linguette button{min-height:44px;font-weight:600;color:var(--mare);line-height:1.15}.linguette button+button{border-left:2px solid var(--mare)}.linguette [aria-pressed=true]{background:var(--mare);color:#fff}.linguette button:focus-visible{outline-offset:-5px}
+.tagli{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tagli button{min-height:54px;border:1.5px solid var(--bordo);border-radius:4px;font-weight:600;line-height:1.2;padding:4px 2px}.tagli small{display:block;font-weight:400;font-size:14px;color:var(--tenue)}.tagli [aria-pressed=true]{background:var(--mare);border-color:var(--mare);color:#fff}.tagli [aria-pressed=true] small{color:#fff}
+.altra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.altra .btn{background:var(--mare);color:#fff;min-width:9.4em;min-height:50px}.altra .btn[disabled]{background:var(--ghiaccio);color:var(--tenue);cursor:default}
+.via{display:inline-flex;align-items:center;gap:8px;min-height:46px;color:var(--rosso);font-weight:600;justify-self:start}.via svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.piu{margin:14px 0 4px;color:var(--mare);border:2px solid var(--linea);width:100%}
+
+#barra{position:fixed;inset:auto 0 0;z-index:4;background:var(--mare);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.25}
+#barra small{display:block;font-size:15px;opacity:.88}
+#barra .btn{background:var(--giallo);color:var(--ink);min-height:52px;padding:10px 20px;flex:none;font-size:18px}
+
+#ordine{position:fixed;inset:0;z-index:6;background:var(--carta);overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(28px + env(safe-area-inset-bottom));visibility:hidden;transform:translateY(24px);opacity:0;transition:transform .18s,opacity .18s,visibility 0s .18s}
+#ordine.aperto{visibility:visible;transform:none;opacity:1;transition:transform .18s,opacity .18s}
+#ordine .testa{position:sticky;top:0;background:var(--carta);display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 0 10px;z-index:1;border-bottom:1px solid var(--linea)}
+#ordine .testa button{min-height:46px;padding:8px 4px;font-weight:600;color:var(--mare);text-decoration:underline;text-underline-offset:4px}
+#ordine form{display:grid;gap:22px;padding-top:4px}
+.riga{padding:14px 0;border-bottom:1px solid var(--linea);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center}
+.riga b{font-weight:600;font-size:18px;line-height:1.25}.riga .costo{justify-self:end;font-weight:600;white-space:nowrap}.riga .costo.nd{font-weight:400}
+.cestino{width:48px;height:48px;display:grid;place-items:center;margin:-8px -10px -8px 0;justify-self:end;color:var(--rosso);border-radius:4px}.cestino svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tolto{background:var(--ghiaccio);border-radius:4px;padding:4px 6px 4px 14px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.tolto button{min-height:46px;padding:6px 10px;font-weight:600;color:var(--mare);text-decoration:underline;text-underline-offset:4px}
+.riga .come-lo-vuoi{grid-column:1/-1}
+label.campo,.campo{display:grid;gap:6px;font-weight:600}.campo small{font-weight:400;color:var(--tenue)}
+.scrivi{width:100%;min-height:50px;padding:11px 12px;border:1.5px solid var(--bordo);border-radius:4px;background:#fff;font-weight:400;font-size:17px}textarea.scrivi{min-height:78px;line-height:1.4;resize:vertical}
+.scrivi::placeholder{color:#6a808d}
+.giorni{display:flex;flex-wrap:wrap;gap:8px}.giorni label{position:relative}.giorni input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.giorni span{display:grid;place-items:center;min-height:50px;padding:6px 14px;border:1.5px solid var(--bordo);border-radius:4px;font-weight:600;line-height:1.15}
+.giorni input:checked+span{background:var(--mare);border-color:var(--mare);color:#fff}.giorni input:focus-visible+span{outline:3px solid #1b7fb8;outline-offset:2px}
+.errore{color:var(--rosso);font-weight:600;font-size:16px}
+.totale{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:3px solid var(--ink);padding-top:12px;font-weight:600}.totale .numero{font-size:32px;line-height:1}
+.manda{background:var(--verde);color:#fff;width:100%;min-height:58px;font-size:19px}
+.piccolo{font-size:15px;line-height:1.45;color:var(--tenue)}
+.fatto{display:grid;gap:16px;padding-top:26px}.fatto p{font-size:18px}
+
+footer{padding:44px 16px 24px;display:grid;gap:14px;font-size:15px;line-height:1.5;color:var(--tenue)}
+footer>*{max-width:44em}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}footer li{padding:3px 0;overflow-wrap:anywhere}footer a{color:inherit}
+
+@media(max-width:899px){body.fermo{overflow:hidden}}
+@media(max-width:379px){.p{grid-template-columns:90px minmax(0,1fr) auto;column-gap:11px}.p .foto{width:90px;height:68px}.p.chiedi{grid-template-columns:72px minmax(0,1fr) auto}.p.chiedi .foto{width:72px;height:54px}.prezzo .numero{font-size:29px}.conta:not(.larga){grid-template-columns:36px 56px 36px}}
+@media(max-width:359px){.p{grid-template-columns:76px minmax(0,1fr) auto;column-gap:10px}.p .foto{width:76px;height:58px}.p.chiedi{grid-template-columns:60px minmax(0,1fr) auto}.p.chiedi .foto{width:60px;height:45px}.metti{padding:9px 11px}.prezzo .numero{font-size:25px}.conta:not(.larga){grid-template-columns:34px 54px 34px}}
+@media(min-width:620px){.elenco{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));column-gap:34px}.muro{padding-block:30px}}
+@media(min-width:900px){body{padding-bottom:0}.tutto{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:44px;padding:0 24px;align-items:start}main,footer,#cerca{padding-inline:0}#barra,#ordine .testa button{display:none}
+#ordine{position:sticky;inset:64px auto auto;max-height:calc(100vh - 80px);visibility:visible;transform:none;opacity:1;padding:0 20px 22px;margin-top:30px;border:2px solid var(--mare);border-radius:4px;z-index:1}#reparti{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-tel="393488920542">
+<header class="muro">
+<div class="nizioleto"><div><h1>Nova Ittica <span>Veneziana</span></h1><p>Mercato di Rialto</p></div></div>
+<p class="come">Scegli il pesce e mandaci l’ordine su WhatsApp. Lo ritiri e lo paghi al banco.</p>
+</header>
+<nav id="reparti" aria-label="Reparti"></nav>
+<div class="tutto">
+<div>
+<div id="cerca" role="search"><input class="scrivi" id="testo" type="search" placeholder="Cerca: astice, Irlanda, dolce" aria-label="Cerca un prodotto" autocomplete="off" enterkeyhint="search"></div>
+<main id="prodotti"><p class="nd" style="padding:28px 0" role="status">Carico i prodotti…</p></main>
+<footer id="fondo"></footer>
+</div>
+<aside id="ordine" aria-label="Il tuo ordine"></aside>
+</div>
+<div id="barra" hidden></div>
+<dialog id="scheda" aria-labelledby="schedaT"></dialog>
+<dialog id="quanto" aria-labelledby="quantoT"></dialog>
+<script type="module">
+/* Il sito non salva niente: l'elenco viene da prodotti.json, le descrizioni da catalogo.json (campo c); l'ordine resta sul telefono di chi lo scrive
+   e parte con il suo WhatsApp. */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const euro=n=>n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
+const cifra=n=>n.toLocaleString('it-IT',{maximumFractionDigits:3,useGrouping:false});
+const numero=v=>{const n=parseFloat(String(v).trim().replace(',','.'));return n>0&&n<100000?Math.round(n*1000)/1000:0};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const GRUPPI=['Ostriche','Molluschi','Crostacei','Pesce','Conserve'],ancora=g=>g.toLowerCase();
+let CAT={},cerca='',N=null,P=new Map,O={righe:{},altro:'',nome:'',giorno:'',ora:''},tutte={},mandato=false,dubbi={};
+
+/* --- memoria sul telefono del cliente --- */
+const CHIAVE='ordine-pescheria';
+try{const s=JSON.parse(localStorage.getItem(CHIAVE)||'null');if(s&&Date.now()-s.t<3*864e5&&s.o?.righe)O={...O,...s.o}}catch{}
+const ricorda=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify({t:Date.now(),o:O}))}catch{}};
+
+/* --- giorni e ore di ritiro --- */
+const pasquetta=a=>{const f=Math.floor,G=a%19,C=f(a/100),H=(C-f(C/4)-f((8*C+13)/25)+19*G+15)%30,I=H-f(H/28)*(1-f(29/(H+1))*f((21-G)/11)),J=(a+f(a/4)+I+2-C+f(C/4))%7,L=I-J,m=3+f((L+40)/44),g=L+28-31*f(m/4);return iso(new Date(a,m-1,g+1))};
+const festa=k=>['01-01','01-06','04-25','05-01','06-02','08-15','11-01','12-08','12-25','12-26'].includes(k.slice(5))||k==pasquetta(+k.slice(0,4));
+function giorniRitiro(){const out=[],ora=new Date,[h,m]=(N.alle||'12:00').split(':').map(Number);for(let i=0;i<21&&out.length<8;i++){const d=new Date(ora.getFullYear(),ora.getMonth(),ora.getDate()+i),k=iso(d);if(!(N.aperti||[]).includes(k)&&(!(N.giorni||[2,3,4,5,6]).includes(d.getDay())||(N.chiusi||[]).includes(k)||festa(k)))continue;if(!i&&ora.getHours()*60+ora.getMinutes()>h*60+m-60)continue;out.push({k,t:i==0?'Oggi':i==1?'Domani':d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:d.getMonth()==ora.getMonth()?undefined:'short'})})}return out}
+function ore(){const a=(N.dalle||'08:00').split(':').map(Number),b=(N.alle||'12:00').split(':').map(Number),o=[],adesso=new Date,oggi=O.giorno==iso(adesso)?adesso.getHours()*60+adesso.getMinutes()+30:0;for(let m=a[0]*60+a[1];m<=b[0]*60+b[1];m+=30)if(m>=oggi)o.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));return o}
+
+/* --- prodotti --- */
+/* quantità: a peso (r.q in chili), a pezzi, oppure "per quante persone" e ci pensa il pescivendolo */
+const PASSI=[.1,.2,.3,.4,.5,.7,1,1.5,2,2.5,3,3.5,4,5,6,8,10,12,15,20],TAGLI={kg:[.1,.2,.3,.4,.5,.6,.7,.8,1,1.2,1.5,2,2.5,3,4,5],pz:[1,2,3,4,5,6,7,8,10,12,15,20],pe:[1,2,3,4,5,6,8,10],ostriche:[1,2,3,4,6,8,10,12,15,18,20,24,30,36,48,60],cf:[1,2,3,4,5,6,8,10]};
+// come si dice al banco: 3 etti, ½ kg, 1,5 kg
+const peso=q=>q==.5?'½ kg':q>=1?cifra(q)+' kg':Number.isInteger(Math.round(q*1e4)/1e3)?cifra(q*10)+(q==.1?' etto':' etti'):cifra(q*1000)+' g';
+const quanto=(r,largo)=>r.u=='kg'?peso(r.q):r.u=='pz'||r.u=='cf'?cifra(r.q)+(largo?' '+{pz:['pezzo','pezzi'],cf:['confezione','confezioni']}[r.u][r.q==1?0:1]:' pz'):'per '+cifra(r.q)+(largo?r.q==1?' persona':' persone':'');
+const vicino=(r,su)=>{if(r.u!='kg')return r.q+(su?1:-1);const v=su?PASSI.find(x=>x>r.q+1e-6):PASSI.filter(x=>x<r.q-1e-6).at(-1);return v??(su?r.q+5:0)};
+// se la foto di un'ostrica non c'è, al suo posto una foto d'esempio
+const figura=p=>/^foto\/cat-/.test(p.f)?(/edulis/i.test(p.s)?'foto/ostrea-edulis.webp':'foto/crassostrea-gigas.webp'):p.f;
+const esempio=p=>p.g=='Ostriche'&&/^foto\/(crassostrea-gigas|ostrea-edulis)\.webp$/.test(p.f);
+const foto=p=>/^foto\/[a-z0-9-]+\.webp$/.test(p.f)?`<img src="${p.f}" alt="" loading="lazy" decoding="async" width="608" height="418">`:/^data:image\/(svg\+xml|webp)[,;]/.test(p.f)?`<img ${p.f.startsWith('data:image/svg')?'class="disegno" ':''}src="${esc(p.f)}" alt="" loading="lazy" decoding="async" width="608" height="418">`:'';
+const alU=u=>({pz:'al pezzo',cf:'a confezione'}[u]||'al kg');
+const prezzo=p=>!p.p&&!p.b?'':p.p?`<p class="prezzo${p.p>=100?' lungo':''}"><i>€</i><span class="numero">${euro(p.p)}</span><small>${alU(p.u)}</small></p>`:'<p class="nd">Prezzo da confermare</p>';
+const conta=(p,r,largo)=>{const k=esc(p.k),n=esc(p.n);return`<span class="conta${largo?' larga':''}"><button type="button" data-meno="${k}" aria-label="Meno ${n}">−</button><button type="button" class="quanto" data-quanto="${k}" aria-label="${n}: ${quanto(r,1)}. Cambia la quantità">${quanto(r,largo)}</button><button type="button" data-piu="${k}" aria-label="Più ${n}">+</button></span>`};
+const tasto=p=>{const r=O.righe[p.k];return r?conta(p,r):fuori(p)?`<span class="nd">Da ${MESI[p.d.me[0]]}</span>`:`<button class="btn metti" type="button" data-metti="${esc(p.k)}" aria-label="Aggiungi ${esc(p.n)}">Aggiungi</button>`};
+/* p.d è la scheda del catalogo. Produttore, zona e stagione valgono solo per un'ostrica di marca o per un prodotto preso dal catalogo (c-…):
+   per le seppie comprate altrove conta quello che dice il cartellino (p.o) */
+const MESI=['','gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],PAESI={IT:'italiane',FR:'francesi',IE:'irlandesi'};
+const sua=p=>p.d&&(p.g=='Ostriche'||p.k.startsWith('c-'));
+const fuori=p=>{const m=p.k.startsWith('c-')&&p.d?.me,x=new Date().getMonth()+1;return!!m&&!(m[0]<=m[1]?x>=m[0]&&x<=m[1]:x>=m[0]||x<=m[1])};
+const quando=m=>m===0?'tutto l’anno':m?`da ${MESI[m[0]]} ${/^[ao]/.test(MESI[m[1]])?'ad':'a'} ${MESI[m[1]]}`:'';
+const allergene=p=>/^(Paracentrotus|Microcosmus)/.test(p.s)?'':{Ostriche:'molluschi',Molluschi:'molluschi',Crostacei:'crostacei'}[p.g]||'pesce';
+const voce=p=>`<li class="p${p.b?'':' chiedi'}"><button class="foto" type="button" data-scheda="${esc(p.k)}" tabindex="-1" aria-hidden="true">${foto(p)}</button><div class="nome"><button type="button" data-scheda="${esc(p.k)}" aria-label="${esc(p.n)}: vedi la scheda"><b>${esc(p.n)}</b>${p.d?`<small>${esc(p.d.gu)}</small>`:''}${p.o?`<small>${esc(p.o)}</small>`:''}</button></div>${p.b?prezzo(p):''}<div data-tasto="${esc(p.k)}">${tasto(p)}</div></li>`;
+function elenco(pp,id){const max=6,pochi=pp.length>max+2&&!tutte[id]?pp.slice(0,max):pp;return`<ul class="elenco">${pochi.map(voce).join('')}</ul>${pochi.length<pp.length?`<button class="btn piu" type="button" data-tutte="${id}">Mostra altri ${pp.length-max}</button>`:''}`}
+// quello che è fuori stagione va in fondo, quello comprato di recente davanti
+const inFila=pp=>[...pp].sort((a,b)=>fuori(a)-fuori(b)||(a.k[0]!='a')-(b.k[0]!='a'));
+const ordina=(g,pp)=>g!='Ostriche'?`<h3 class="gruppo">${g}</h3>${elenco(inFila(pp),ancora(g))}`:['IT','FR','IE',''].map(z=>[z,inFila(pp.filter(p=>(PAESI[p.d?.pa]?p.d.pa:'')==z))]).filter(x=>x[1].length).map(([z,x])=>`<h3 class="gruppo">${z?'Ostriche '+PAESI[z]:pp.length==x.length?'Ostriche':'Altre ostriche'}</h3>${elenco(x,'ostriche'+z)}`).join('');
+const piana=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ');
+const testoDi=p=>piana([p.n,p.s,p.g,p.o,p.d&&[p.d.gu,...(sua(p)?[p.d.zo,p.d.pr,p.d.st,{IE:'irlanda',FR:'francia',IT:'italia'}[p.d.pa]]:[])].join(' ')].join(' '));
+function trovati(){const pp=piana(cerca).split(/\s+/).filter(Boolean),v=[...P.values()].filter(p=>{const t=testoDi(p);return pp.every(x=>t.includes(x))}),r=[...v.filter(p=>p.b),...inFila(v.filter(p=>!p.b))];return`<section id="trovati" aria-live="polite">${r.length?`<h2>${r.length==1?'Un prodotto':r.length+' prodotti'}</h2><ul class="elenco">${r.map(voce).join('')}</ul>`:`<h2>Non lo trovo</h2><p>Scrivilo nell’ordine, alla voce «Ti serve altro?»: ti diciamo se lo abbiamo.</p><button class="btn piu" type="button" data-apri>Scrivi l’ordine</button>`}</section>`}
+const LENTE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>';
+function disegna(){const v=[...P.values()],banco=v.filter(p=>p.b),altri=v.filter(p=>!p.b),gg=GRUPPI.filter(g=>altri.some(p=>p.g==g));
+const il=N.agg?new Date(N.agg):null,data=il&&!isNaN(il)?il.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}):'';
+$('#reparti').innerHTML='<a class="lente" href="#cerca" aria-label="Cerca">'+LENTE+'</a>'+(banco.length?'<a href="#banco">Al banco</a>':'')+gg.map(g=>`<a href="#${ancora(g)}">${g}</a>`).join('');
+$('#prodotti').innerHTML=cerca.trim()?trovati():(N.aperto===false?`<p class="nota">In questi giorni non prendiamo ordini.${N.avviso?' '+esc(N.avviso):''}</p>`:N.avviso?`<p class="nota">${esc(N.avviso)}</p>`:'')
++(banco.length?`<section id="banco"><h2>Al banco</h2><p>${!data?'':iso(il)==iso(new Date)?`Quello che c’è oggi, ${data}.`:`Il banco di ${data}. Oggi può essere cambiato: te lo confermiamo quando rispondiamo.`}</p>${GRUPPI.filter(g=>banco.some(p=>p.g==g)).map(g=>`<h3 class="gruppo">${g}</h3><ul class="elenco">${banco.filter(p=>p.g==g).sort((a,b)=>!a.p-!b.p).map(voce).join('')}</ul>`).join('')}</section>`:'')
++(altri.length?`<section id="ordina"><h2>Su ordinazione</h2><p>Non è al banco oggi, ma puoi chiederlo: ti rispondiamo con prezzo e disponibilità. Tocca una foto per saperne di più.</p>${gg.map(g=>`<div id="${ancora(g)}">${ordina(g,altri.filter(p=>p.g==g))}</div>`).join('')}</section>`:'');segui()}
+let spia;function segui(){spia?.disconnect();const l=$$('#reparti a:not(.lente)'),z=l.map(a=>$(a.getAttribute('href'))).filter(Boolean),dentro=new Set;const segna=()=>{const x=z.filter(e=>dentro.has(e)).at(-1)||z[0];l.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')=='#'+x?.id))};spia=new IntersectionObserver(ee=>{for(const e of ee)e.isIntersecting?dentro.add(e.target):dentro.delete(e.target);segna()},{rootMargin:'-70px 0px -72% 0px'});z.forEach(e=>spia.observe(e));segna()}
+
+/* --- ordine --- */
+const righe=()=>Object.entries(O.righe).map(([k,r])=>({k,...r,p:P.get(k)})).filter(r=>r.p&&r.q>0);
+const costo=r=>r.p.p&&r.u==r.p.u?r.q*r.p.p:0;
+function conto(){const rr=righe();return{n:rr.length,tot:rr.reduce((a,r)=>a+costo(r),0),senza:rr.filter(r=>!costo(r)).length+(O.altro.trim()?1:0)}}
+function barra(){const c=conto(),b=$('#barra'),n=c.n+(O.altro.trim()?1:0);b.hidden=!n||mandato;if(n)b.innerHTML=`<span>${n==1?'1 prodotto':n+' prodotti'}<small>${c.tot?'circa '+euro(c.tot)+' €':'prezzo da confermare'}</small></span><button class="btn" type="button" data-apri>Vedi l’ordine</button>`}
+const giornoLungo=k=>{const[a,m,g]=k.split('-').map(Number);return new Date(a,m-1,g).toLocaleDateString('it-IT',{weekday:'long'})+' '+String(g).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+a};
+const nomeRiga=r=>r.p.g=='Ostriche'&&r.u=='pz'?`${cifra(r.q)} ${r.q==1?'ostrica':'ostriche'} ${r.p.n}`:r.u=='pe'?`${r.p.n} ${quanto(r,1)}`:`${quanto(r,r.u=='cf')} ${r.p.n}`;
+// che cosa chiedere nell'ordine: il numero delle ostriche se non è scritto nel nome, la misura del caviale, come pulire il pesce
+const domanda=p=>p.d?.ch||(p.g=='Ostriche'?p.u=='cf'||/N°/.test(p.n)?'':'Che numero? Es. N°3':p.u=='cf'?'':'Come lo vuoi? Es. pulito, a filetti');
+function messaggio(){const c=conto();return['*Ordine dallo shop*','Nome: '+O.nome.trim(),'Ritiro: '+giornoLungo(O.giorno)+' alle '+O.ora,'',...righe().map(r=>'- '+nomeRiga(r)+(r.nota?.trim()?', '+r.nota.trim():'')),...O.altro.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>'- '+x),...(c.tot?['','Totale indicativo: '+euro(c.tot)+' €'+(c.senza?' più i prezzi da confermare':'')]:[])].join('\n')}
+const collegamento=()=>'https://wa.me/'+(N.tel||'')+'?text='+encodeURIComponent(messaggio());
+function mancanze(){const m={};if(!righe().length&&!O.altro.trim())m.righe='Scegli almeno un prodotto, o scrivi che cosa ti serve.';if(!O.giorno||!giorniRitiro().some(g=>g.k==O.giorno))m.giorno='Scegli il giorno.';if(!O.ora||!ore().includes(O.ora))m.ora='Scegli l’ora.';if(O.nome.trim().length<2)m.nome='Scrivi il tuo nome.';return m}
+const errore=k=>dubbi[k]?`<span class="errore" id="e-${k}">${dubbi[k]}</span>`:'';
+function totale(){const c=conto(),e=$('#totale');if(e)e.innerHTML=c.tot?`<div class="totale"><span>Totale indicativo</span><span class="numero">${euro(c.tot)} €</span></div><p class="piccolo">${c.senza?'Più i prodotti con prezzo da confermare. ':''}Il prezzo esatto è quello della bilancia.</p>`:''}
+const CESTINO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.500 7V4.500h5V7M6 7l1 13h10l1-13M10 11v5.500M14 11v5.500"/></svg>';
+let tolto=null,tTolto;                   // ultimo prodotto tolto: si può rimettere con un tocco
+function togli(k){const prima={...O.righe};delete O.righe[k];tolto={k,prima};clearTimeout(tTolto);tTolto=setTimeout(()=>{tolto=null;$('.tolto')?.remove()},9000);aggiorna(k)}
+function foglio(){const e=$('#ordine'),rr=righe(),testa=t=>`<div class="testa"><h2>${t}</h2><button type="button" data-chiudi>Torna ai prodotti</button></div>`;
+if(mandato){e.innerHTML=testa('Ci sei quasi')+`<div class="fatto"><p>Si è aperto WhatsApp con il messaggio pronto: <b>premi Invia</b> e l’ordine ci arriva.</p><p>Vale quando ti rispondiamo.</p><a class="btn manda" target="_blank" rel="noopener" href="${esc(collegamento())}">Riapri WhatsApp</a><button class="btn piu" type="button" data-nuovo>Ho mandato l’ordine</button></div>`;return}
+if(N.aperto===false){e.innerHTML=testa('Il tuo ordine')+'<p style="padding-top:16px">In questi giorni non prendiamo ordini.</p>';return}
+e.innerHTML=testa('Il tuo ordine')+`<form novalidate><div>${rr.map(r=>`<div class="riga"><b>${esc(r.p.n)}</b><button class="cestino" type="button" data-togli="${esc(r.k)}" aria-label="Togli ${esc(r.p.n)}">${CESTINO}</button>${conta(r.p,r,1)}${costo(r)?`<span class="costo">${euro(costo(r))} €</span>`:'<span class="costo nd">da confermare</span>'}${domanda(r.p)?`<input class="scrivi come-lo-vuoi" data-nota="${esc(r.k)}" value="${esc(r.nota||'')}" placeholder="${esc(domanda(r.p))}" aria-label="Come vuoi ${esc(r.p.n)}" maxlength="120">`:''}</div>`).join('')||'<p style="padding:16px 0 0">Non hai ancora scelto niente.</p>'}${tolto?`<p class="tolto" role="status"><span>Hai tolto ${esc(P.get(tolto.k)?.n||'il prodotto')}.</span><button type="button" data-rimetti>Rimetti</button></p>`:''}${errore('righe')}</div>
+<label class="campo">Ti serve altro?<textarea class="scrivi" id="altro" placeholder="Es. 15 scampi da crudo" maxlength="500">${esc(O.altro)}</textarea></label>
+<fieldset class="campo"><legend style="margin-bottom:6px;padding:0">Quando passi a ritirarlo?</legend><div class="giorni">${giorniRitiro().map(g=>`<label><input type="radio" name="giorno" value="${g.k}"${O.giorno==g.k?' checked':''}><span>${g.t}</span></label>`).join('')}</div>${errore('giorno')}</fieldset>
+<label class="campo">A che ora?<select class="scrivi" id="ora"><option value="">Scegli</option>${ore().map(o=>`<option${O.ora==o?' selected':''}>${o}</option>`).join('')}</select>${errore('ora')}</label>
+<label class="campo">Il tuo nome<input class="scrivi" id="nome" autocomplete="name" maxlength="60" value="${esc(O.nome)}">${errore('nome')}</label>
+<div id="totale"></div>
+<div style="display:grid;gap:10px"><a class="btn manda" id="manda" role="button" href="#ordine">Manda l’ordine su WhatsApp</a><p class="piccolo">È una prenotazione: vale quando ti rispondiamo. Paghi al banco quando ritiri.</p></div></form>`;totale()}
+function aggiorna(k){$$('[data-tasto]').filter(e=>e.dataset.tasto==k).forEach(e=>e.innerHTML=tasto(P.get(k)));if(S&&$('#scheda').open)azione();foglio();barra();ricorda()}
+let Q=null;                              // foglio aperto: prodotto, unità scelta, da dove è stato aperto
+const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+/* la scheda di un prodotto */
+let S=null;
+function apriScheda(k){const p=P.get(k);if(!p)return;S=k;const d=p.d,s=sua(p),dati=[...(s?[['Produttore',d.pr],['Da dove viene',d.zo],['Come cresce',d.co],['Crescita',d.qu],['Carne',d.ca&&d.ca+'% del peso'],['Come arriva',d.st],['Quando c’è',quando(d.me)]]:[]),['Nome scientifico',p.s&&`<i>${esc(p.s)}</i>`],['Allergeni',allergene(p)]].filter(x=>x[1]);
+$('#scheda').innerHTML=`<div class="grande">${foto(p).replace('loading="lazy"','')}<button class="chiudi" type="button" data-basta aria-label="Chiudi">${X}</button></div><div class="corpo"><h2 id="schedaT" tabindex="-1">${esc(p.n)}</h2>${d?`<p class="gusto">${esc(d.gu)}</p>`:''}${p.b?prezzo(p):''}${p.b||p.o?`<p class="piccolo">${esc([p.b?'Oggi al banco':'',p.o].filter(Boolean).join('. '))}.</p>`:''}${d?.te?`<p>${esc(d.te)}</p>`:''}${esempio(p)?'<p class="piccolo">La foto è un esempio: questa ostrica può essere diversa per forma e colore.</p>':''}<dl class="dati">${dati.map(([a,b])=>`<dt>${a}</dt><dd>${a=='Nome scientifico'?b:esc(b[0].toUpperCase()+b.slice(1))}</dd>`).join('')}</dl></div><div class="azione"></div>`;
+azione();$('#scheda').showModal();$('#scheda').scrollTop=0;$('#schedaT').focus({preventScroll:true})}
+function azione(){const p=P.get(S),r=O.righe[S];$('#scheda .azione').innerHTML=N.aperto===false?'<span class="nd">In questi giorni non prendiamo ordini.</span>':r?conta(p,r,1)+'<button class="btn" type="button" data-basta>Fatto</button>':fuori(p)?`<span class="nd">Ora non c’è: torna ${/^[ao]/.test(MESI[p.d.me[0]])?'ad':'a'} ${MESI[p.d.me[0]]}.</span>`:`<button class="btn" type="button" data-metti="${esc(S)}">Aggiungi all’ordine</button>`}
+function apriQuanto(k,dentro){const r=O.righe[k];if(!r||!P.has(k))return;Q={k,u:r.u,dentro};disegnaQuanto();$('#quanto').showModal();$('#quanto').scrollTop=0;($('#quanto [data-taglio][aria-pressed=true]')||$('#quanto [data-taglio]')).focus({preventScroll:true})}
+function disegnaQuanto(){const p=P.get(Q.k),r=O.righe[Q.k],o=p.g=='Ostriche',u=Q.u,vv=TAGLI[o&&u=='pz'?'ostriche':u],nome=q=>quanto({u,q},u!='pe').replace(/^per /,'').replace(/ (pezz[oi]|confezion[ei])$/,'');
+$('#quanto').innerHTML=`<div class="dentro"><div class="sopra"><div><h2 id="quantoT">${o?'Quante':p.u=='cf'?'Quante confezioni':'Quanto'} ne vuoi?</h2><p>${esc(o&&!/^ostric/i.test(p.n)?'Ostriche '+p.n:p.n)}${p.p?`, ${euro(p.p)} € ${alU(p.u)}`:''}</p></div><button class="chiudi" type="button" data-basta aria-label="Chiudi">${X}</button></div>
+${o||p.u=='cf'?'':`<div class="linguette" role="group" aria-label="Come lo ordini">${[['kg','A peso'],['pz','A pezzi'],['pe','Per persone']].map(([v,t])=>`<button type="button" data-unita="${v}" aria-pressed="${v==u}">${t}</button>`).join('')}</div>`}${u=='pe'?'<p class="piccolo">Per quante persone? La quantità giusta la scegliamo noi.</p>':''}
+<div class="tagli">${vv.map(q=>`<button type="button" data-taglio="${q}" aria-pressed="${r.u==u&&r.q==q}">${nome(q)}${p.p&&u==p.u?`<small>${euro(q*p.p)} €</small>`:''}</button>`).join('')}</div>
+<label class="campo">${{kg:'Un altro peso, in chili o in grammi',pz:'Un altro numero di pezzi',cf:'Un altro numero di confezioni',pe:'Un altro numero di persone'}[u]}<span class="altra"><input class="scrivi" id="altraQ" inputmode="decimal" autocomplete="off" placeholder="${{kg:'1,35 oppure 350',pz:'7',cf:'7',pe:'12'}[u]}"><button class="btn" type="button" id="mettiQ" disabled>Metti</button></span></label>
+<button class="via" type="button" data-togli="${esc(Q.k)}">${CESTINO}Togli dall’ordine</button></div>`}
+// "350" su un prodotto a peso sono grammi
+function altraQ(){let q=numero($('#altraQ')?.value||'');if(q&&Q.u=='kg')q=Math.round((q>=50?q/1000:q)*1000)/1000;else if(q)q=Math.round(q);return q>0&&q<=(Q.u=='kg'?49:999)?q:0}
+function scelto(q){const{k,u,dentro}=Q;$('#quanto').close();quantita(k,q,u);dove(dentro,'data-quanto',k)?.focus({preventScroll:true})}
+const zonaDi=t=>['#ordine','#scheda','#quanto'].find(x=>t.closest(x))||'main';
+function quantita(k,q,u){const p=P.get(k);if(!p)return;if(!(q>0))return togli(k);tolto=null;O.righe[k]={u:p.u,...O.righe[k],q:Math.round(q*1000)/1000,...(u&&{u})};aggiorna(k)}
+// dopo un cambio la pagina si ridisegna: il cursore torna sullo stesso comando
+const dove=(dentro,sel,k)=>$$(dentro+` [${sel}]`).find(x=>x.getAttribute(sel)==k);
+function apri(si){$('#ordine').classList.toggle('aperto',si);document.body.classList.toggle('fermo',si);if(si){$('#ordine').scrollTop=0;$('#ordine h2').tabIndex=-1;$('#ordine h2').focus({preventScroll:true})}}
+
+/* --- gesti --- */
+addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+if(d.scheda!=null)apriScheda(d.scheda)
+else if(d.metti!=null){const p=P.get(d.metti),z=zonaDi(t);quantita(d.metti,p.g=='Ostriche'&&p.u=='pz'?6:1);dove(z,'data-piu',d.metti)?.focus({preventScroll:true})}
+else if(d.piu!=null||d.meno!=null){const k=d.piu??d.meno,r=O.righe[k],su=d.piu!=null,dentro=zonaDi(t);if(!r)return;quantita(k,vicino(r,su));(dove(dentro,su?'data-piu':'data-meno',k)||dove(dentro,'data-metti',k))?.focus({preventScroll:true})}
+else if(d.quanto!=null)apriQuanto(d.quanto,zonaDi(t))
+else if(d.unita){Q.u=d.unita;disegnaQuanto();$(`#quanto [data-unita="${Q.u}"]`)?.focus({preventScroll:true})}
+else if(d.taglio)scelto(+d.taglio)
+else if(t.id=='mettiQ'){const q=altraQ();if(q)scelto(q)}
+else if(d.basta!=null)t.closest('dialog').close()
+else if(d.togli!=null){const q=$('#quanto');if(q.open)q.close();togli(d.togli);($('#ordine.aperto [data-rimetti]')||dove($('#scheda').open?'#scheda':'main','data-metti',d.togli))?.focus({preventScroll:true})}
+else if(d.rimetti!=null){const x=tolto;if(!x)return;O.righe=x.prima;tolto=null;aggiorna(x.k);dove('#ordine','data-togli',x.k)?.focus({preventScroll:true})}
+else if(t.classList.contains('lente')){e.preventDefault();$('#testo').focus({preventScroll:true});scrollTo({top:$('#cerca').offsetTop-$('#reparti').offsetHeight})}
+else if(cerca&&t.closest('#reparti')){cerca=$('#testo').value='';disegna()}
+else if(d.tutte){tutte[d.tutte]=true;const y=scrollY;disegna();scrollTo({top:y,behavior:'instant'})}
+else if(d.apri!=null)apri(true);else if(d.chiudi!=null){apri(false);if(mandato){mandato=false;foglio();barra()}}
+else if(d.nuovo!=null){O={righe:{},altro:'',nome:O.nome,giorno:'',ora:''};mandato=false;dubbi={};tolto=null;ricorda();disegna();foglio();barra();apri(false);scrollTo({top:0})}
+else if(t.id=='manda'){dubbi=mancanze();const primo=Object.keys(dubbi)[0];if(primo){e.preventDefault();foglio();const c={righe:'#altro',giorno:'[name=giorno]',ora:'#ora',nome:'#nome'}[primo];$('#ordine '+c)?.focus();$('#e-'+primo)?.scrollIntoView({block:'center'});return}t.href=collegamento();t.target='_blank';t.rel='noopener';ricorda();setTimeout(()=>{mandato=true;foglio();barra();$('#ordine').scrollTop=0},400)}});
+addEventListener('change',e=>{const t=e.target;
+if(t.name=='giorno'){O.giorno=t.value;delete dubbi.giorno;ricorda();if(O.ora&&!ore().includes(O.ora))O.ora='';foglio();$(`#ordine [name=giorno][value="${O.giorno}"]`)?.focus({preventScroll:true})}
+else if(t.id=='ora'){O.ora=t.value;delete dubbi.ora;$('#e-ora')?.remove();ricorda()}});
+addEventListener('input',e=>{const t=e.target,d=t.dataset;
+if(d.nota!=null)O.righe[d.nota].nota=t.value;else if(t.id=='altro'){O.altro=t.value;totale();barra()}else if(t.id=='nome')O.nome=t.value;else return;
+if(t.id&&dubbi[t.id]&&t.value.trim()){delete dubbi[t.id];$('#e-'+t.id)?.remove()}ricorda()});
+addEventListener('submit',e=>{e.preventDefault();$('#manda')?.click()});
+addEventListener('input',e=>{if(e.target.id!='altraQ')return;const q=altraQ(),b=$('#mettiQ');b.disabled=!q;b.textContent=q?'Metti '+quanto({u:Q.u,q},1):'Metti'});
+addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='altraQ'){e.preventDefault();$('#mettiQ').click()}});
+for(const q of $$('dialog'))q.addEventListener('click',e=>{if(e.target==e.currentTarget)e.currentTarget.close()});
+$('#scheda').addEventListener('close',()=>{const k=S;S=null;dove('main','data-scheda',k)?.focus({preventScroll:true})});
+let tCerca;$('#testo').addEventListener('input',e=>{clearTimeout(tCerca);tCerca=setTimeout(()=>{cerca=e.target.value;if(N)disegna()},180)});$('#testo').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('dialog[open]')&&$('#ordine').classList.contains('aperto'))apri(false)});
+
+/* --- avvio --- */
+function fondo(crediti){const usate=new Set([...P.values()].map(p=>p.f)),c=(crediti||[]).filter(x=>usate.has('foto/'+x.f+'.webp'));$('#fondo').innerHTML=`<p>Le ostriche, le cozze, le vongole, le seppie, i calamari e i polpi sono molluschi; gamberi, scampi e granchi sono crostacei. Pesce, molluschi e crostacei possono dare allergia.</p><p>Il pesce e i cefalopodi freschi da mangiare crudi, marinati o poco cotti vanno prima congelati a casa: almeno 96 ore a -18 °C, in un congelatore con tre o più stelle.</p><p>Metodo di produzione, zona di pesca e lotto sono sul cartellino al banco. Il pesce si compra e si paga lì: da qui parte solo la prenotazione.</p><p>Questo sito non usa cookie e non raccoglie dati: l’ordine resta sul tuo telefono e parte con il tuo WhatsApp. La pagina è ospitata da GitHub, che registra gli indirizzi di chi si collega.</p>${c.length?`<details><summary>Autori delle foto</summary><ul>${c.map(x=>`<li><i>${esc(x.s)}</i>, foto di ${esc(x.a)}, ${/^https:/.test(x.l)?`<a href="${esc(x.l)}" rel="license noopener" target="_blank">${esc(x.t)}</a>`:esc(x.t)}${/^https:/.test(x.p)?`, <a href="${esc(x.p)}" rel="noopener" target="_blank">originale</a>`:''}; ritagliata</li>`).join('')}</ul></details>`:''}<p>${esc(N.ditta||'')}</p>`}
+async function avvia(){const leggi=async n=>{const r=await fetch(n,{cache:'no-cache'});if(!r.ok)throw Error(n+' '+r.status);return r.json()};
+const schede=window.CATALOGO?Promise.resolve(window.CATALOGO):leggi('catalogo.json').catch(e=>{console.warn(e);return{}});
+try{N=window.PROVA||await leggi('prodotti.json')}catch(e){console.error(e);N={prodotti:[],tel:document.body.dataset.tel,ditta:''};$('#prodotti').innerHTML='<p class="nota">Non riesco a caricare i prodotti. Scrivi qui sotto che cosa ti serve e mandaci l’ordine lo stesso.</p><button class="btn piu" type="button" data-apri>Scrivi l’ordine</button>';foglio();return}
+CAT=await schede;
+// se l'elenco è vecchio di più di un giorno e mezzo i prezzi non si mostrano
+const vecchio=N.agg&&Date.now()-Date.parse(N.agg)>36*36e5;P=new Map((N.prodotti||[]).filter(p=>p&&p.k&&p.n).map(p=>[p.k,{...p,f:figura(p),p:vecchio||!(p.p>0)?0:+p.p,b:vecchio?0:p.b,d:typeof p.c=='string'&&Object.hasOwn(CAT,p.c)?CAT[p.c]:null}]));
+for(const k of Object.keys(O.righe))if(!P.has(k)||!(O.righe[k].q>0))delete O.righe[k];if(!giorniRitiro().some(g=>g.k==O.giorno))O.giorno='';
+disegna();foglio();barra();let c=[];try{c=window.CREDITI||await leggi('crediti.json')}catch{}fondo(c)}
+avvia();
+</script>
+</body>
+</html>
