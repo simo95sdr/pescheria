@@ -170,8 +170,10 @@ const peso=q=>q==.5?'½ kg':q>=1?cifra(q)+' kg':Number.isInteger(Math.round(q*1e
 const quanto=(r,largo)=>r.u=='kg'?peso(r.q):r.u=='pz'||r.u=='cf'?cifra(r.q)+(largo?' '+{pz:['pezzo','pezzi'],cf:['confezione','confezioni']}[r.u][r.q==1?0:1]:' pz'):'per '+cifra(r.q)+(largo?r.q==1?' persona':' persone':'');
 const vicino=(r,su)=>{if(r.u!='kg')return r.q+(su?1:-1);const v=su?PASSI.find(x=>x>r.q+1e-6):PASSI.filter(x=>x<r.q-1e-6).at(-1);return v??(su?r.q+5:0)};
 // se la foto di un'ostrica non c'è, al suo posto una foto d'esempio
-const figura=p=>/^foto\/cat-/.test(p.f)?(/edulis/i.test(p.s)?'foto/ostrea-edulis.webp':'foto/crassostrea-gigas.webp'):p.f;
-const esempio=p=>p.g=='Ostriche'&&/^foto\/(crassostrea-gigas|ostrea-edulis)\.webp$/.test(p.f);
+const figura=p=>/^foto\/(cat-|crassostrea-gigas\.)/.test(p.f)?(/edulis/i.test(p.s)?'foto/ostrea-edulis.webp':`foto/ostrica-${1+quale(p)%6}.webp`):p.f;
+// sei foto d'esempio, sempre la stessa per la stessa ostrica
+const quale=p=>{let i=Object.keys(CAT).indexOf(p.c);if(i<0)i=[...p.n].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0;return i+Math.floor(i/6)};
+const esempio=p=>p.g=='Ostriche'&&/^foto\/(ostrica-\d|crassostrea-gigas|ostrea-edulis)\.webp$/.test(p.f);
 const foto=p=>/^foto\/[a-z0-9-]+\.webp$/.test(p.f)?`<img src="${p.f}" alt="" loading="lazy" decoding="async" width="608" height="418">`:/^data:image\/(svg\+xml|webp)[,;]/.test(p.f)?`<img ${p.f.startsWith('data:image/svg')?'class="disegno" ':''}src="${esc(p.f)}" alt="" loading="lazy" decoding="async" width="608" height="418">`:'';
 const alU=u=>({pz:'al pezzo',cf:'a confezione'}[u]||'al kg');
 const prezzo=p=>!p.p&&!p.b?'':p.p?`<p class="prezzo${p.p>=100?' lungo':''}"><i>€</i><span class="numero">${euro(p.p)}</span><small>${alU(p.u)}</small></p>`:'<p class="nd">Prezzo da confermare</p>';
@@ -293,6 +295,7 @@ try{N=window.PROVA||await leggi('prodotti.json')}catch(e){console.error(e);N={pr
 CAT=await schede;
 // se l'elenco è vecchio di più di un giorno e mezzo i prezzi non si mostrano
 const vecchio=N.agg&&Date.now()-Date.parse(N.agg)>36*36e5;P=new Map((N.prodotti||[]).filter(p=>p&&p.k&&p.n).map(p=>[p.k,{...p,f:figura(p),p:vecchio||!(p.p>0)?0:+p.p,b:vecchio?0:p.b,d:typeof p.c=='string'&&Object.hasOwn(CAT,p.c)?CAT[p.c]:null}]));
+let e=0;for(const p of P.values())if(p.b&&/^foto\/ostrica-/.test(p.f))p.f=`foto/ostrica-${1+e++%6}.webp`; // al banco, una diversa dall'altra
 for(const k of Object.keys(O.righe))if(!P.has(k)||!(O.righe[k].q>0))delete O.righe[k];if(!giorniRitiro().some(g=>g.k==O.giorno))O.giorno='';
 disegna();foglio();barra();let c=[];try{c=window.CREDITI||await leggi('crediti.json')}catch{}fondo(c)}
 avvia();
