@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dove sta il banco</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b3a5b">
+<link rel="icon" type="image/png" href="../icona-192.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#0b3a5b;color:#fff;font:18px/1.4 system-ui,-apple-system,Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 14px}
+h1{font-size:25px;line-height:1.15;margin-bottom:4px}
+header p{color:#d5e8f1}
+#mappa{position:relative;overflow:hidden;background:#dfe7ea;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+#mappa.mossa{cursor:grabbing}
+#mappa:focus-visible{outline:4px solid #ff7a5c}
+#fogli{position:absolute;inset:0;isolation:isolate}
+#fogli img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
+#segno{position:absolute;left:50%;top:50%;width:46px;height:60px;margin:-58px 0 0 -23px;pointer-events:none;transition:transform .15s;filter:drop-shadow(0 3px 3px #0006)}
+#centro{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#0b2a3f;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.mossa #segno{transform:translateY(-12px)}
+.zoom{position:absolute;right:12px;bottom:34px;display:grid;gap:8px}
+.zoom button{width:54px;height:54px;border:0;border-radius:14px;background:#fff;color:#0b3a5b;font:600 30px/1 system-ui,Roboto,sans-serif;box-shadow:0 2px 8px #0005;cursor:pointer}
+.zoom button:disabled{color:#9fb2bd}
+.di{position:absolute;left:0;bottom:0;padding:3px 9px;background:#ffffffd9;color:#0b2a3f;font-size:13px;border-radius:0 8px 0 0}
+#vuota{position:absolute;inset:18px 18px auto;padding:12px 14px;border-radius:12px;background:#fff;color:#0b2a3f;font-weight:600;box-shadow:0 2px 10px #0004}
+[hidden]{display:none!important}
+footer{padding:14px 18px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.tasto{display:block;width:100%;padding:17px 18px;border:0;border-radius:16px;background:#ff7a5c;color:#1b0f0a;font:700 20px/1.2 system-ui,-apple-system,Roboto,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.due{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center}
+.due a,.due button{padding:11px 4px;border:0;background:none;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#detto{color:#ffe08a;text-align:center}#detto:empty{display:none}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#segno{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Dove sta il tuo banco?</h1><p>Sposta la mappa con il dito: la punta del segno deve stare sul punto esatto.</p></header>
+<div id="mappa" tabindex="0" role="application" aria-label="Mappa del mercato di Rialto. Si sposta con le frecce, si ingrandisce con più e meno.">
+<div id="fogli"></div>
+<svg id="segno" viewBox="0 0 46 60" aria-hidden="true"><path d="M23 58C23 58 43 35 43 22A20 20 0 1 0 3 22C3 35 23 58 23 58Z" fill="#d8402a" stroke="#fff" stroke-width="3"/><circle cx="23" cy="22" r="8" fill="#fff"/></svg><i id="centro"></i>
+<div class="zoom"><button type="button" id="piu" aria-label="Ingrandisci">+</button><button type="button" id="meno" aria-label="Rimpicciolisci">−</button></div>
+<a class="di" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+<p id="vuota" hidden>La mappa non si carica: controlla la connessione.</p>
+</div>
+<footer><a class="tasto" id="usa" href="https://claude.ai/artifact/KrMMPNjQF3KP7a9Vha9QF7">Usa questo punto</a>
+<div class="due"><a id="guarda" target="_blank" rel="noopener" href="https://www.google.com/maps">Guardalo su Google Maps</a><button type="button" id="copia">Copia il punto</button></div>
+<p id="detto" role="status"></p></footer>
+<script>
+/* Una mappa sola, per scegliere il punto del banco: il segno sta fermo al centro e si sposta la mappa sotto.
+   Non salva niente: il punto passa al gestionale, che è privato, in fondo all'indirizzo (#punto-latitudine-longitudine, in milionesimi di grado). */
+const GESTIONALE='https://claude.ai/artifact/KrMMPNjQF3KP7a9Vha9QF7',RIALTO=[45.43966,12.334],LATO=256,FOGLI_MAX=19,Z_MIN=14,Z_MAX=21;
+const $=id=>document.getElementById(id),mappa=$('mappa'),fogli=$('fogli'),stretto=(v,a,b)=>Math.min(b,Math.max(a,v));
+// dalla terra al quadrato 0..1 della mappa, e ritorno
+const quadro=(la,lo)=>{const s=Math.sin(la*Math.PI/180);return[(lo+180)/360,.5-Math.log((1+s)/(1-s))/(4*Math.PI)]};
+const terra=(x,y)=>[Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI,x*360-180];
+const da=/^(\d{8})-(\d{7,8})$/.exec(new URLSearchParams(location.search).get('da')||''),inizio=da?[da[1]/1e6,da[2]/1e6]:RIALTO;
+let[cx,cy]=quadro(...inizio),z=da?19:18,visti=new Map,andati=0,persi=0;
+const mondo=()=>LATO*2**z,punto=()=>terra(cx,cy).map(v=>v.toFixed(6));
+function disegna(){const w=mappa.clientWidth,h=mappa.clientHeight,t=Math.min(FOGLI_MAX,Math.round(z)),lato=LATO*2**(z-t),W=mondo(),x0=cx*W-w/2,y0=cy*W-h/2,servono=new Set;
+for(let x=Math.floor(x0/lato);x<=Math.floor((x0+w)/lato);x++)for(let y=Math.floor(y0/lato);y<=Math.floor((y0+h)/lato);y++){const k=t+'/'+x+'/'+y;servono.add(k);let i=visti.get(k);
+if(!i){i=new Image;i.alt='';i.decoding='async';i.onload=()=>{andati++;$('vuota').hidden=true;i.pronto=true;pulisci()};i.onerror=()=>{persi++;if(!andati&&persi>2)$('vuota').hidden=false;visti.delete(k);i.remove()};i.src='https://tile.openstreetmap.org/'+k+'.png';visti.set(k,i);fogli.append(i)}}
+for(const[k,i]of visti){const[it,x,y]=k.split('/').map(Number),l=LATO*2**(z-it);i.serve=servono.has(k);i.style.cssText=`left:${x*l-x0}px;top:${y*l-y0}px;width:${l+.5}px;height:${l+.5}px;z-index:${it==t?2:1}`}
+$('piu').disabled=z>=Z_MAX;$('meno').disabled=z<=Z_MIN;pulisci();collega()}
+// i fogli di prima restano sotto finché non sono arrivati quelli nuovi: la mappa non lampeggia
+function pulisci(){const mancano=[...visti.values()].some(i=>i.serve&&!i.pronto);for(const[k,i]of visti)if(!i.serve&&(!mancano||visti.size>90)){visti.delete(k);i.remove()}}
+function collega(){const[la,lo]=punto();$('usa').href=GESTIONALE+'#punto-'+Math.round(la*1e6)+'-'+Math.round(lo*1e6);$('guarda').href='https://www.google.com/maps/search/?api=1&query='+la+','+lo}
+function sposta(dx,dy){const W=mondo();cx=stretto(cx-dx/W,0,1);cy=stretto(cy-dy/W,0,1)}
+// ingrandisce tenendo fermo il punto sotto le dita
+function ingrandisci(nuovo,px=mappa.clientWidth/2,py=mappa.clientHeight/2){const a=px-mappa.clientWidth/2,b=py-mappa.clientHeight/2,x=cx+a/mondo(),y=cy+b/mondo();z=stretto(nuovo,Z_MIN,Z_MAX);cx=x-a/mondo();cy=y-b/mondo();disegna()}
+const dita=new Map;let prima=null;
+const stato=()=>{const v=[...dita.values()],r=mappa.getBoundingClientRect();return v.length<2?{x:v[0].x-r.left,y:v[0].y-r.top,d:0}:{x:(v[0].x+v[1].x)/2-r.left,y:(v[0].y+v[1].y)/2-r.top,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}};
+mappa.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')||e.button)return;mappa.setPointerCapture(e.pointerId);dita.set(e.pointerId,{x:e.clientX,y:e.clientY});prima=stato();mappa.classList.add('mossa');$('detto').textContent=''});
+mappa.addEventListener('pointermove',e=>{if(!dita.has(e.pointerId))return;dita.set(e.pointerId,{x:e.clientX,y:e.clientY});const s=stato();sposta(s.x-prima.x,s.y-prima.y);if(s.d&&prima.d)ingrandisci(z+Math.log2(s.d/prima.d),s.x,s.y);else disegna();prima=s});
+const su=e=>{if(!dita.delete(e.pointerId))return;if(dita.size)prima=stato();else{mappa.classList.remove('mossa');if(z%1)ingrandisci(Math.round(z*2)/2)}};
+mappa.addEventListener('pointerup',su);mappa.addEventListener('pointercancel',su);
+mappa.addEventListener('wheel',e=>{e.preventDefault();const r=mappa.getBoundingClientRect();ingrandisci(z-Math.sign(e.deltaY)*.5,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+mappa.addEventListener('dblclick',e=>{if(e.target.closest('button,a'))return;const r=mappa.getBoundingClientRect();ingrandisci(z+1,e.clientX-r.left,e.clientY-r.top)});
+mappa.addEventListener('keydown',e=>{const p={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(p){e.preventDefault();sposta(...p);disegna()}else if(e.key=='+'||e.key=='=')ingrandisci(z+1);else if(e.key=='-')ingrandisci(z-1)});
+$('piu').onclick=()=>ingrandisci(Math.floor(z)+1);$('meno').onclick=()=>ingrandisci(Math.ceil(z)-1);
+$('usa').onclick=()=>{navigator.clipboard?.writeText(punto().join(', ')).catch(()=>{});setTimeout(()=>{$('detto').textContent='Nel gestionale tocca «Sì, è qui». Se non te lo chiede, il punto è già copiato: incollalo in Shop, alla voce «Dove ritirano».'},300)};
+$('copia').onclick=async()=>{const t=punto().join(', ');try{await navigator.clipboard.writeText(t);$('detto').textContent='Copiato. Incollalo nel gestionale: Shop, «Dove ritirano».'}catch{$('detto').textContent='Il punto è: '+t}};
+addEventListener('resize',disegna);addEventListener('online',disegna);disegna();
+</script>
+</body>
+</html>
