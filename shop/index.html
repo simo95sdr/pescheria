@@ -160,11 +160,12 @@ const CHIAVE='ordine-pescheria';
 try{const s=JSON.parse(localStorage.getItem(CHIAVE)||'null');if(s&&Date.now()-s.t<3*864e5&&s.o?.righe)O={...O,...s.o}}catch{}
 const ricorda=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify({t:Date.now(),o:O}))}catch{}};
 
-/* --- giorni e ore di ritiro --- */
+/* --- giorni e ore di ritiro: contano l'ora e il giorno d'Italia, anche se il telefono del cliente è regolato su un altro paese --- */
+const roma=d=>{const[a,m,g,h,i]=(d?new Date(d):new Date).toLocaleString('sv-SE',{timeZone:'Europe/Rome'}).split(/\D+/).map(Number);return new Date(a,m-1,g,h,i)};
 const pasquetta=a=>{const f=Math.floor,G=a%19,C=f(a/100),H=(C-f(C/4)-f((8*C+13)/25)+19*G+15)%30,I=H-f(H/28)*(1-f(29/(H+1))*f((21-G)/11)),J=(a+f(a/4)+I+2-C+f(C/4))%7,L=I-J,m=3+f((L+40)/44),g=L+28-31*f(m/4);return iso(new Date(a,m-1,g+1))};
 const festa=k=>['01-01','01-06','04-25','05-01','06-02','08-15','11-01','12-08','12-25','12-26'].includes(k.slice(5))||k==pasquetta(+k.slice(0,4));
-function giorniRitiro(){const out=[],ora=new Date,[h,m]=(N.alle||'12:00').split(':').map(Number);for(let i=0;i<21&&out.length<8;i++){const d=new Date(ora.getFullYear(),ora.getMonth(),ora.getDate()+i),k=iso(d);if(!(N.aperti||[]).includes(k)&&(!(N.giorni||[2,3,4,5,6]).includes(d.getDay())||(N.chiusi||[]).includes(k)||festa(k)))continue;if(!i&&ora.getHours()*60+ora.getMinutes()>h*60+m-60)continue;out.push({k,t:i==0?'Oggi':i==1?'Domani':d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:d.getMonth()==ora.getMonth()?undefined:'short'})})}return out}
-function ore(){const a=(N.dalle||'08:00').split(':').map(Number),b=(N.alle||'12:00').split(':').map(Number),o=[],adesso=new Date,oggi=O.giorno==iso(adesso)?adesso.getHours()*60+adesso.getMinutes()+30:0;for(let m=a[0]*60+a[1];m<=b[0]*60+b[1];m+=30)if(m>=oggi)o.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));return o}
+function giorniRitiro(){const out=[],ora=roma(),[h,m]=(N.alle||'12:00').split(':').map(Number);for(let i=0;i<21&&out.length<8;i++){const d=new Date(ora.getFullYear(),ora.getMonth(),ora.getDate()+i),k=iso(d);if(!(N.aperti||[]).includes(k)&&(!(N.giorni||[2,3,4,5,6]).includes(d.getDay())||(N.chiusi||[]).includes(k)||festa(k)))continue;if(!i&&ora.getHours()*60+ora.getMinutes()>h*60+m-60)continue;out.push({k,t:i==0?'Oggi':i==1?'Domani':d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:d.getMonth()==ora.getMonth()?undefined:'short'})})}return out}
+function ore(){const a=(N.dalle||'08:00').split(':').map(Number),b=(N.alle||'12:00').split(':').map(Number),o=[],adesso=roma(),oggi=O.giorno==iso(adesso)?adesso.getHours()*60+adesso.getMinutes()+30:0;for(let m=a[0]*60+a[1];m<=b[0]*60+b[1];m+=30)if(m>=oggi)o.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));return o}
 
 /* --- prodotti --- */
 /* quantità: a peso (r.q in chili), a pezzi, oppure "per quante persone" e ci pensa il pescivendolo */
@@ -187,7 +188,7 @@ const tasto=p=>{const r=O.righe[p.k];return r?conta(p,r):fuori(p)?`<span class="
    per le seppie comprate altrove conta quello che dice il cartellino (p.o) */
 const MESI=['','gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],PAESI={IT:'italiane',FR:'francesi',IE:'irlandesi'};
 const sua=p=>p.d&&(p.g=='Ostriche'||p.k.startsWith('c-'));
-const fuori=p=>{const m=p.k.startsWith('c-')&&p.d?.me,x=new Date().getMonth()+1;return!!m&&!(m[0]<=m[1]?x>=m[0]&&x<=m[1]:x>=m[0]||x<=m[1])};
+const fuori=p=>{const m=p.k.startsWith('c-')&&p.d?.me,x=roma().getMonth()+1;return!!m&&!(m[0]<=m[1]?x>=m[0]&&x<=m[1]:x>=m[0]||x<=m[1])};
 const quando=m=>m===0?'tutto l’anno':m?`da ${MESI[m[0]]} ${/^[ao]/.test(MESI[m[1]])?'ad':'a'} ${MESI[m[1]]}`:'';
 const allergene=p=>/^(Paracentrotus|Microcosmus)/.test(p.s)?'':{Ostriche:'molluschi',Molluschi:'molluschi',Crostacei:'crostacei'}[p.g]||'pesce';
 const voce=p=>`<li class="p${p.b?'':' chiedi'}"><button class="foto" type="button" data-scheda="${esc(p.k)}" tabindex="-1" aria-hidden="true">${foto(p)}</button><div class="nome"><button type="button" data-scheda="${esc(p.k)}" aria-label="${esc(p.n)}: vedi la scheda"><b>${esc(p.n)}</b>${p.d?`<small>${esc(p.d.gu)}</small>`:''}${p.o?`<small>${esc(p.o)}</small>`:''}</button></div>${p.b?prezzo(p):''}<div data-tasto="${esc(p.k)}">${tasto(p)}</div></li>`;
@@ -200,10 +201,10 @@ const testoDi=p=>piana([p.n,p.s,p.g,p.o,p.d&&[p.d.gu,...(sua(p)?[p.d.zo,p.d.pr,p
 function trovati(){const pp=piana(cerca).split(/\s+/).filter(Boolean),v=[...P.values()].filter(p=>{const t=testoDi(p);return pp.every(x=>t.includes(x))}),r=[...v.filter(p=>p.b),...inFila(v.filter(p=>!p.b))];return`<section id="trovati" aria-live="polite">${r.length?`<h2>${r.length==1?'Un prodotto':r.length+' prodotti'}</h2><ul class="elenco">${r.map(voce).join('')}</ul>`:`<h2>Non lo trovo</h2><p>Scrivilo nell’ordine, alla voce «Ti serve altro?»: ti diciamo se lo abbiamo.</p><button class="btn piu" type="button" data-apri>Scrivi l’ordine</button>`}</section>`}
 const LENTE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>';
 function disegna(){const v=[...P.values()],banco=v.filter(p=>p.b),altri=v.filter(p=>!p.b),gg=GRUPPI.filter(g=>altri.some(p=>p.g==g));
-const il=N.agg?new Date(N.agg):null,data=il&&!isNaN(il)?il.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}):'';
+const il=N.agg&&!isNaN(Date.parse(N.agg))?roma(N.agg):null,data=il&&!isNaN(il)?il.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}):'';
 $('#reparti').innerHTML='<a class="lente" href="#cerca" aria-label="Cerca">'+LENTE+'</a>'+(banco.length?'<a href="#banco">Al banco</a>':'')+gg.map(g=>`<a href="#${ancora(g)}">${g}</a>`).join('');
 $('#prodotti').innerHTML=cerca.trim()?trovati():(N.aperto===false?`<p class="nota">In questi giorni non prendiamo ordini.${N.avviso?' '+esc(N.avviso):''}</p>`:N.avviso?`<p class="nota">${esc(N.avviso)}</p>`:'')
-+(banco.length?`<section id="banco"><h2>Al banco</h2><p>${!data?'':iso(il)==iso(new Date)?`Quello che c’è oggi, ${data}.`:`Il banco di ${data}. Oggi può essere cambiato: te lo confermiamo quando rispondiamo.`}</p>${GRUPPI.filter(g=>banco.some(p=>p.g==g)).map(g=>`<h3 class="gruppo">${g}</h3><ul class="elenco">${banco.filter(p=>p.g==g).sort((a,b)=>!a.p-!b.p).map(voce).join('')}</ul>`).join('')}</section>`:'')
++(banco.length?`<section id="banco"><h2>Al banco</h2><p>${!data?'':iso(il)==iso(roma())?`Quello che c’è oggi, ${data}.`:`Il banco di ${data}. Oggi può essere cambiato: te lo confermiamo quando rispondiamo.`}</p>${GRUPPI.filter(g=>banco.some(p=>p.g==g)).map(g=>`<h3 class="gruppo">${g}</h3><ul class="elenco">${banco.filter(p=>p.g==g).sort((a,b)=>!a.p-!b.p).map(voce).join('')}</ul>`).join('')}</section>`:'')
 +(altri.length?`<section id="ordina"><h2>Su ordinazione</h2><p>Non è al banco oggi, ma puoi chiederlo: ti rispondiamo con prezzo e disponibilità. Tocca una foto per saperne di più.</p>${gg.map(g=>`<div id="${ancora(g)}">${ordina(g,altri.filter(p=>p.g==g))}</div>`).join('')}</section>`:'');segui()}
 let spia;function segui(){spia?.disconnect();const l=$$('#reparti a:not(.lente)'),z=l.map(a=>$(a.getAttribute('href'))).filter(Boolean),dentro=new Set;const segna=()=>{const x=z.filter(e=>dentro.has(e)).at(-1)||z[0];l.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')=='#'+x?.id))};spia=new IntersectionObserver(ee=>{for(const e of ee)e.isIntersecting?dentro.add(e.target):dentro.delete(e.target);segna()},{rootMargin:'-70px 0px -72% 0px'});z.forEach(e=>spia.observe(e));segna()}
 
@@ -217,19 +218,22 @@ const nomeRiga=r=>r.p.g=='Ostriche'&&r.u=='pz'?`${cifra(r.q)} ${r.q==1?'ostrica'
 // che cosa chiedere nell'ordine: il numero delle ostriche se non è scritto nel nome, la misura del caviale, come pulire il pesce
 const domanda=p=>p.d?.ch||(p.g=='Ostriche'?p.u=='cf'||/N°/.test(p.n)?'':'Che numero? Es. N°3':p.u=='cf'?'':'Come lo vuoi? Es. pulito, a filetti');
 // il codice fa riconoscere lo stesso ordine su WhatsApp e nella copia; resta lo stesso se il cliente corregge, cambia quando il ritiro è passato
-const codice=()=>{if(!O.cod||O.codG<iso(new Date))O.cod=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');O.codG=O.giorno;return O.cod};
+const codice=()=>{if(!O.cod||O.codG<iso(roma()))O.cod=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');O.codG=O.giorno;return O.cod};
 const righeOrdine=()=>[...righe().map(r=>nomeRiga(r)+(r.nota?.trim()?', '+r.nota.trim():'')),...O.altro.split('\n').map(x=>x.trim()).filter(Boolean)];
 function messaggio(){const c=conto();return['*Ordine dallo shop*','Nome: '+O.nome.trim(),'Ritiro: '+giornoLungo(O.giorno)+' alle '+O.ora,...(COPIA?['Codice: '+codice()]:[]),'',...righeOrdine().map(x=>'- '+x),...(c.tot?['','Totale indicativo: '+euro(c.tot)+' €'+(c.senza?' più i prezzi da confermare':'')]:[])].join('\n')}
 /* la copia aspetta sul telefono del cliente finché non è partita: se manca la rete si riprova quando torna, al massimo per mezza giornata */
 const impronta=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.codePointAt(0),16777619)>>>0;return x.toString(36)};
+const PROVO=new URLSearchParams(location.search).has('prova'),provo=t=>{let b=$('#provo');if(!b){b=document.createElement('p');b.id='provo';b.setAttribute('role','status');b.style.cssText='position:fixed;inset:8px 8px auto;z-index:99;margin:0;padding:14px 16px;border-radius:8px;background:#0b2a44;color:#fff;font-size:16px;line-height:1.4';document.body.append(b)}b.textContent=t};
 const USCITA='copia-ordine';let inUscita=null,spedisco=false;
 const metti=x=>{inUscita=x;try{x?localStorage.setItem(USCITA,JSON.stringify(x)):localStorage.removeItem(USCITA)}catch{}};
-function copiaOrdine(){if(!COPIA||window.PROVA)return;const testo=messaggio();if(O.copia==testo)return;O.copia=testo;ricorda();const ora=new Date,dati=[...new TextEncoder().encode(JSON.stringify({c:O.cod,n:O.nome.trim(),q:O.giorno+'T'+O.ora,r:righeOrdine()}))].map(b=>b.toString(16).padStart(2,'0')).join('');
-metti({t:+ora,n:0,campi:{subject:`Ordine dallo shop: ${O.nome.trim()}, ${giornoLungo(O.giorno)} alle ${O.ora} (${O.cod}, ${ora.toTimeString().slice(0,5)})`,from_name:'Shop '+(N.nome||''),message:testo.replaceAll('*',''),dati:'NIV1:'+dati+':'+impronta(dati)+':FINE'}});spedisci()}
+function copiaOrdine(){if(!COPIA||window.PROVA)return;const testo=messaggio();if(O.copia==testo)return;O.copia=testo;ricorda();const ora=roma(),dati=[...new TextEncoder().encode(JSON.stringify({c:O.cod,n:O.nome.trim(),q:O.giorno+'T'+O.ora,r:righeOrdine()}))].map(b=>b.toString(16).padStart(2,'0')).join('');
+metti({t:Date.now(),n:0,campi:{subject:`Ordine dallo shop: ${O.nome.trim()}, ${giornoLungo(O.giorno)} alle ${O.ora} (${O.cod}, ${ora.toTimeString().slice(0,5)})`,from_name:'Shop '+(N.nome||''),message:testo.replaceAll('*','')+'\n\nMandato: '+giornoLungo(iso(ora))+' alle '+ora.toTimeString().slice(0,5),dati:'NIV1:'+dati+':'+impronta(dati)+':FINE'}});spedisci()}
 async function spedisci(){if(!COPIA||window.PROVA||spedisco)return;try{inUscita??=JSON.parse(localStorage.getItem(USCITA)||'null')}catch{}const x=inUscita;if(!x)return;if(!x.campi||Date.now()-x.t>12*36e5||x.n>=8)return metti(null);
-spedisco=true;metti({...x,n:x.n+1});const f=new FormData;f.append('access_key',COPIA);for(const[k,v]of Object.entries(x.campi))f.append(k,v);let fatto=false;
-try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:f,keepalive:true});fatto=r.status!=429&&r.status<500}catch(e){console.warn('copia dell’ordine',e)}
+spedisco=true;metti({...x,n:x.n+1});const f=new FormData;f.append('access_key',COPIA);for(const[k,v]of Object.entries(x.campi))f.append(k,v);let fatto=false,esito='';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:f,keepalive:true});fatto=r.status!=429&&r.status<500;esito=r.ok?'arrivata':'rifiutata, '+r.status;if(!r.ok||PROVO)esito+=' '+await r.text().then(t=>{try{const j=JSON.parse(t);return j.message||j.body?.message||''}catch{return t.slice(0,160)}}).catch(()=>'')}catch(e){esito='non partita: '+(e?.message||e)}
+if(!/^arrivata/.test(esito))console.warn('copia dell’ordine',esito);if(PROVO)provo('Copia al banco: '+esito);
 spedisco=false;if(inUscita?.t!=x.t)return spedisci();if(fatto)metti(null)}
+if(PROVO)provo('Prova: manda l’ordine e qui leggi se la copia è arrivata al banco.');
 addEventListener('online',spedisci);addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&spedisci());
 const collegamento=()=>'https://wa.me/'+(N.tel||'')+'?text='+encodeURIComponent(messaggio());
 function mancanze(){const m={};if(!righe().length&&!O.altro.trim())m.righe='Scegli almeno un prodotto, o scrivi che cosa ti serve.';if(!O.giorno||!giorniRitiro().some(g=>g.k==O.giorno))m.giorno='Scegli il giorno.';if(!O.ora||!ore().includes(O.ora))m.ora='Scegli l’ora.';if(O.nome.trim().length<2)m.nome='Scrivi il tuo nome.';return m}
