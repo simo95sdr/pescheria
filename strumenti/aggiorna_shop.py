@@ -2,7 +2,7 @@
 
 Uso:  python3 -I aggiorna_shop.py <file con il documento shop-pub> <cartella del sito> [<file con le foto sue>]
 
-Scrive shop/prodotti.json solo con i campi previsti qui sotto: nomi, prezzi di vendita, provenienza, foto e scheda del catalogo.
+Scrive shop/prodotti.json solo con i campi previsti qui sotto: nomi, prezzi di vendita, provenienza, foto e scheda del catalogo, dove si ritira.
 Le foto fatte dal pescivendolo (foto/mia-….webp) arrivano dal terzo file; quelle che non servono più si tolgono.
 Tutto il resto viene scartato. Risponde con una riga: UGUALE, CAMBIATO <k> <agg>, oppure ERRORE <motivo>.
 """
@@ -16,6 +16,7 @@ SCHEDA = re.compile(r'[a-z0-9-]{3,40}')
 DISEGNO = re.compile(r"data:image/svg\+xml,[A-Za-z0-9%._~!*'()-]+")
 GIORNO = re.compile(r'\d{4}-\d\d-\d\d')
 ORA = re.compile(r'([01]\d|2[0-3]):[0-5]\d')
+PUNTO = re.compile(r'(\d{2}\.\d{6}),(\d{1,2}\.\d{6})')
 
 
 def errore(testo):
@@ -66,6 +67,16 @@ def testo(v, lungo):
     return re.sub(r'\s+', ' ', str(v or '')).strip()[:lungo]
 
 
+def dove(d):
+    """il posto del ritiro e il punto sulla mappa, se ci sono"""
+    x, m = {}, PUNTO.fullmatch(str(d.get('punto') or ''))
+    if testo(d.get('posto'), 80):
+        x['posto'] = testo(d.get('posto'), 80)
+    if m and 35 < float(m[1]) < 48 and 6 < float(m[2]) < 19:
+        x['punto'] = m[0]
+    return x
+
+
 def prodotto(p, cartella):
     k, n, u, g, f = str(p.get('k', '')), testo(p.get('n'), 80), p.get('u'), p.get('g'), str(p.get('f', ''))
     if not re.fullmatch(r'[a-zA-Z0-9-]{3,40}', k) or not n or u not in ('kg', 'pz', 'cf') or g not in GRUPPI:
@@ -113,7 +124,7 @@ def main():
     nuovo = {'v': 1, 'agg': agg, 'aperto': d.get('aperto') is not False, 'nome': testo(d.get('nome'), 80), 'ditta': testo(d.get('ditta'), 240), 'tel': tel,
              'giorni': giorni or [2, 3, 4, 5, 6], 'dalle': d.get('dalle') if ORA.fullmatch(str(d.get('dalle'))) else '08:00', 'alle': d.get('alle') if ORA.fullmatch(str(d.get('alle'))) else '12:00',
              'chiusi': [g for g in d.get('chiusi') or [] if GIORNO.fullmatch(str(g))][:60], 'aperti': [g for g in d.get('aperti') or [] if GIORNO.fullmatch(str(g))][:60],
-             'avviso': testo(d.get('avviso'), 200), 'prodotti': prodotti}
+             'avviso': testo(d.get('avviso'), 200), **dove(d), 'prodotti': prodotti}
     percorso = os.path.join(cartella, 'shop', 'prodotti.json')
     try:
         prima = json.load(open(percorso, encoding='utf-8'))
