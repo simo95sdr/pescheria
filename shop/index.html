@@ -108,6 +108,7 @@ label.campo,.campo{display:grid;gap:6px;font-weight:600}.campo small{font-weight
 .totale{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:3px solid var(--ink);padding-top:12px;font-weight:600}.totale .numero{font-size:32px;line-height:1}
 .manda{background:var(--verde);color:#fff;width:100%;min-height:58px;font-size:19px}
 .piccolo{font-size:15px;line-height:1.45;color:var(--tenue)}
+.dati-tuoi{font-size:15px;line-height:1.5;color:var(--tenue)}.dati-tuoi summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.dati-tuoi p+p{margin-top:10px}
 .fatto{display:grid;gap:16px;padding-top:26px}.fatto p{font-size:18px}
 
 footer{padding:44px 16px 24px;display:grid;gap:14px;font-size:15px;line-height:1.5;color:var(--tenue)}
@@ -142,6 +143,9 @@ footer>*{max-width:44em}footer summary{cursor:pointer;min-height:44px;display:fl
 <script type="module">
 /* Il sito non salva niente: l'elenco viene da prodotti.json, le descrizioni da catalogo.json (campo c); l'ordine resta sul telefono di chi lo scrive
    e parte con il suo WhatsApp. */
+/* La copia dell'ordine: insieme a WhatsApp una copia arriva al banco per email, con il servizio Web3Forms, e da lì entra nel gestionale.
+   La chiave sta per forza nella pagina: non apre niente, serve solo a spedire email al banco. Vuota = nessuna copia. */
+const COPIA='9f84f983-46e2-4932-806c-ef9f21d22783';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const euro=n=>n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
@@ -212,7 +216,21 @@ const giornoLungo=k=>{const[a,m,g]=k.split('-').map(Number);return new Date(a,m-
 const nomeRiga=r=>r.p.g=='Ostriche'&&r.u=='pz'?`${cifra(r.q)} ${r.q==1?'ostrica':'ostriche'} ${r.p.n}`:r.u=='pe'?`${r.p.n} ${quanto(r,1)}`:`${quanto(r,r.u=='cf')} ${r.p.n}`;
 // che cosa chiedere nell'ordine: il numero delle ostriche se non è scritto nel nome, la misura del caviale, come pulire il pesce
 const domanda=p=>p.d?.ch||(p.g=='Ostriche'?p.u=='cf'||/N°/.test(p.n)?'':'Che numero? Es. N°3':p.u=='cf'?'':'Come lo vuoi? Es. pulito, a filetti');
-function messaggio(){const c=conto();return['*Ordine dallo shop*','Nome: '+O.nome.trim(),'Ritiro: '+giornoLungo(O.giorno)+' alle '+O.ora,'',...righe().map(r=>'- '+nomeRiga(r)+(r.nota?.trim()?', '+r.nota.trim():'')),...O.altro.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>'- '+x),...(c.tot?['','Totale indicativo: '+euro(c.tot)+' €'+(c.senza?' più i prezzi da confermare':'')]:[])].join('\n')}
+// il codice fa riconoscere lo stesso ordine su WhatsApp e nella copia; resta lo stesso se il cliente corregge, cambia quando il ritiro è passato
+const codice=()=>{if(!O.cod||O.codG<iso(new Date))O.cod=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');O.codG=O.giorno;return O.cod};
+const righeOrdine=()=>[...righe().map(r=>nomeRiga(r)+(r.nota?.trim()?', '+r.nota.trim():'')),...O.altro.split('\n').map(x=>x.trim()).filter(Boolean)];
+function messaggio(){const c=conto();return['*Ordine dallo shop*','Nome: '+O.nome.trim(),'Ritiro: '+giornoLungo(O.giorno)+' alle '+O.ora,...(COPIA?['Codice: '+codice()]:[]),'',...righeOrdine().map(x=>'- '+x),...(c.tot?['','Totale indicativo: '+euro(c.tot)+' €'+(c.senza?' più i prezzi da confermare':'')]:[])].join('\n')}
+/* la copia aspetta sul telefono del cliente finché non è partita: se manca la rete si riprova quando torna, al massimo per mezza giornata */
+const impronta=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.codePointAt(0),16777619)>>>0;return x.toString(36)};
+const USCITA='copia-ordine';let inUscita=null,spedisco=false;
+const metti=x=>{inUscita=x;try{x?localStorage.setItem(USCITA,JSON.stringify(x)):localStorage.removeItem(USCITA)}catch{}};
+function copiaOrdine(){if(!COPIA||window.PROVA)return;const testo=messaggio();if(O.copia==testo)return;O.copia=testo;ricorda();const ora=new Date,dati=[...new TextEncoder().encode(JSON.stringify({c:O.cod,n:O.nome.trim(),q:O.giorno+'T'+O.ora,r:righeOrdine()}))].map(b=>b.toString(16).padStart(2,'0')).join('');
+metti({t:+ora,n:0,campi:{subject:`Ordine dallo shop: ${O.nome.trim()}, ${giornoLungo(O.giorno)} alle ${O.ora} (${O.cod}, ${ora.toTimeString().slice(0,5)})`,from_name:'Shop '+(N.nome||''),message:testo.replaceAll('*',''),dati:'NIV1:'+dati+':'+impronta(dati)+':FINE'}});spedisci()}
+async function spedisci(){if(!COPIA||window.PROVA||spedisco)return;try{inUscita??=JSON.parse(localStorage.getItem(USCITA)||'null')}catch{}const x=inUscita;if(!x)return;if(!x.campi||Date.now()-x.t>12*36e5||x.n>=8)return metti(null);
+spedisco=true;metti({...x,n:x.n+1});const f=new FormData;f.append('access_key',COPIA);for(const[k,v]of Object.entries(x.campi))f.append(k,v);let fatto=false;
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:f,keepalive:true});fatto=r.status!=429&&r.status<500}catch(e){console.warn('copia dell’ordine',e)}
+spedisco=false;if(inUscita?.t!=x.t)return spedisci();if(fatto)metti(null)}
+addEventListener('online',spedisci);addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&spedisci());
 const collegamento=()=>'https://wa.me/'+(N.tel||'')+'?text='+encodeURIComponent(messaggio());
 function mancanze(){const m={};if(!righe().length&&!O.altro.trim())m.righe='Scegli almeno un prodotto, o scrivi che cosa ti serve.';if(!O.giorno||!giorniRitiro().some(g=>g.k==O.giorno))m.giorno='Scegli il giorno.';if(!O.ora||!ore().includes(O.ora))m.ora='Scegli l’ora.';if(O.nome.trim().length<2)m.nome='Scrivi il tuo nome.';return m}
 const errore=k=>dubbi[k]?`<span class="errore" id="e-${k}">${dubbi[k]}</span>`:'';
@@ -229,7 +247,7 @@ e.innerHTML=testa('Il tuo ordine')+`<form novalidate><div>${rr.map(r=>`<div clas
 <label class="campo">A che ora?<select class="scrivi" id="ora"><option value="">Scegli</option>${ore().map(o=>`<option${O.ora==o?' selected':''}>${o}</option>`).join('')}</select>${errore('ora')}</label>
 <label class="campo">Il tuo nome<input class="scrivi" id="nome" autocomplete="name" maxlength="60" value="${esc(O.nome)}">${errore('nome')}</label>
 <div id="totale"></div>
-<div style="display:grid;gap:10px"><a class="btn manda" id="manda" role="button" href="#ordine">Manda l’ordine su WhatsApp</a><p class="piccolo">È una prenotazione: vale quando ti rispondiamo. Paghi al banco quando ritiri.</p></div></form>`;totale()}
+<div style="display:grid;gap:10px"><a class="btn manda" id="manda" role="button" href="#ordine">Manda l’ordine su WhatsApp</a><p class="piccolo">È una prenotazione: vale quando ti rispondiamo. Paghi al banco quando ritiri.</p>${COPIA?`<details class="dati-tuoi"><summary>Come usiamo i tuoi dati</summary>${privacy()}</details>`:''}</div></form>`;totale()}
 function aggiorna(k){$$('[data-tasto]').filter(e=>e.dataset.tasto==k).forEach(e=>e.innerHTML=tasto(P.get(k)));if(S&&$('#scheda').open)azione();foglio();barra();ricorda()}
 let Q=null;                              // foglio aperto: prodotto, unità scelta, da dove è stato aperto
 const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -272,7 +290,7 @@ else if(cerca&&t.closest('#reparti')){cerca=$('#testo').value='';disegna()}
 else if(d.tutte){tutte[d.tutte]=true;const y=scrollY;disegna();scrollTo({top:y,behavior:'instant'})}
 else if(d.apri!=null)apri(true);else if(d.chiudi!=null){apri(false);if(mandato){mandato=false;foglio();barra()}}
 else if(d.nuovo!=null){O={righe:{},altro:'',nome:O.nome,giorno:'',ora:''};mandato=false;dubbi={};tolto=null;ricorda();disegna();foglio();barra();apri(false);scrollTo({top:0})}
-else if(t.id=='manda'){dubbi=mancanze();const primo=Object.keys(dubbi)[0];if(primo){e.preventDefault();foglio();const c={righe:'#altro',giorno:'[name=giorno]',ora:'#ora',nome:'#nome'}[primo];$('#ordine '+c)?.focus();$('#e-'+primo)?.scrollIntoView({block:'center'});return}t.href=collegamento();t.target='_blank';t.rel='noopener';ricorda();setTimeout(()=>{mandato=true;foglio();barra();$('#ordine').scrollTop=0},400)}});
+else if(t.id=='manda'){dubbi=mancanze();const primo=Object.keys(dubbi)[0];if(primo){e.preventDefault();foglio();const c={righe:'#altro',giorno:'[name=giorno]',ora:'#ora',nome:'#nome'}[primo];$('#ordine '+c)?.focus();$('#e-'+primo)?.scrollIntoView({block:'center'});return}t.href=collegamento();t.target='_blank';t.rel='noopener';ricorda();copiaOrdine();setTimeout(()=>{mandato=true;foglio();barra();$('#ordine').scrollTop=0},400)}});
 addEventListener('change',e=>{const t=e.target;
 if(t.name=='giorno'){O.giorno=t.value;delete dubbi.giorno;ricorda();if(O.ora&&!ore().includes(O.ora))O.ora='';foglio();$(`#ordine [name=giorno][value="${O.giorno}"]`)?.focus({preventScroll:true})}
 else if(t.id=='ora'){O.ora=t.value;delete dubbi.ora;$('#e-ora')?.remove();ricorda()}});
@@ -288,7 +306,9 @@ let tCerca;$('#testo').addEventListener('input',e=>{clearTimeout(tCerca);tCerca=
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('dialog[open]')&&$('#ordine').classList.contains('aperto'))apri(false)});
 
 /* --- avvio --- */
-function fondo(crediti){const usate=new Set([...P.values()].map(p=>p.f)),c=(crediti||[]).filter(x=>usate.has('foto/'+x.f+'.webp'));$('#fondo').innerHTML=`<p>Le ostriche, le cozze, le vongole, le seppie, i calamari e i polpi sono molluschi; gamberi, scampi e granchi sono crostacei. Pesce, molluschi e crostacei possono dare allergia.</p><p>Il pesce e i cefalopodi freschi da mangiare crudi, marinati o poco cotti vanno prima congelati a casa: almeno 96 ore a -18 °C, in un congelatore con tre o più stelle.</p><p>Metodo di produzione, zona di pesca e lotto sono sul cartellino al banco. Il pesce si compra e si paga lì: da qui parte solo la prenotazione.</p><p>Questo sito non usa cookie e non raccoglie dati: l’ordine resta sul tuo telefono e parte con il tuo WhatsApp. La pagina è ospitata da GitHub, che registra gli indirizzi di chi si collega.</p>${c.length?`<details><summary>Autori delle foto</summary><ul>${c.map(x=>`<li><i>${esc(x.s)}</i>, foto di ${esc(x.a)}, ${/^https:/.test(x.l)?`<a href="${esc(x.l)}" rel="license noopener" target="_blank">${esc(x.t)}</a>`:esc(x.t)}${/^https:/.test(x.p)?`, <a href="${esc(x.p)}" rel="noopener" target="_blank">originale</a>`:''}; ritagliata</li>`).join('')}</ul></details>`:''}<p>${esc(N.ditta||'')}</p>`}
+const privacy=()=>`<p>Con l’ordine ci arrivano il tuo nome, i prodotti, il giorno e l’ora del ritiro e quello che scrivi nelle note. Li usiamo solo per preparare l’ordine che ci chiedi.</p><p>Ci arrivano con WhatsApp e, in copia, per email con il servizio Web3Forms. I suoi server possono trovarsi fuori dall’Unione europea, con le garanzie previste dalle regole europee (clausole contrattuali standard), e conservano la copia al massimo per ${GIORNI_COPIA}. Nella posta e nel gestionale, che sono servizi di altre aziende e li tengono per conto nostro, l’ordine resta per il tempo che serve a seguirlo.</p><p>Puoi chiederci quando vuoi di vedere, correggere o cancellare i tuoi dati${N.tel?`, al ${esc(numeroBello(N.tel))}`:''}, e puoi rivolgerti al Garante per la protezione dei dati personali.${N.ditta?' Titolare del trattamento: '+esc(N.ditta)+'.':''}</p>`;
+const GIORNI_COPIA='tre anni',numeroBello=t=>String(t).replace(/^39(\d{3})(\d{3})(\d+)$/,'$1 $2 $3');
+function fondo(crediti){const usate=new Set([...P.values()].map(p=>p.f)),c=(crediti||[]).filter(x=>usate.has('foto/'+x.f+'.webp'));$('#fondo').innerHTML=`<p>Le ostriche, le cozze, le vongole, le seppie, i calamari e i polpi sono molluschi; gamberi, scampi e granchi sono crostacei. Pesce, molluschi e crostacei possono dare allergia.</p><p>Il pesce e i cefalopodi freschi da mangiare crudi, marinati o poco cotti vanno prima congelati a casa: almeno 96 ore a -18 °C, in un congelatore con tre o più stelle.</p><p>Metodo di produzione, zona di pesca e lotto sono sul cartellino al banco. Il pesce si compra e si paga lì: da qui parte solo la prenotazione.</p>${COPIA?`<details><summary>I tuoi dati</summary>${privacy()}<p>Questo sito non usa cookie. La pagina è ospitata da GitHub, che registra gli indirizzi di chi si collega.</p></details>`:'<p>Questo sito non usa cookie e non raccoglie dati: l’ordine resta sul tuo telefono e parte con il tuo WhatsApp. La pagina è ospitata da GitHub, che registra gli indirizzi di chi si collega.</p>'}${c.length?`<details><summary>Autori delle foto</summary><ul>${c.map(x=>`<li><i>${esc(x.s)}</i>, foto di ${esc(x.a)}, ${/^https:/.test(x.l)?`<a href="${esc(x.l)}" rel="license noopener" target="_blank">${esc(x.t)}</a>`:esc(x.t)}${/^https:/.test(x.p)?`, <a href="${esc(x.p)}" rel="noopener" target="_blank">originale</a>`:''}; ritagliata</li>`).join('')}</ul></details>`:''}<p>${esc(N.ditta||'')}</p>`}
 async function avvia(){const leggi=async n=>{const r=await fetch(n,{cache:'no-cache'});if(!r.ok)throw Error(n+' '+r.status);return r.json()};
 const schede=window.CATALOGO?Promise.resolve(window.CATALOGO):leggi('catalogo.json').catch(e=>{console.warn(e);return{}});
 try{N=window.PROVA||await leggi('prodotti.json')}catch(e){console.error(e);N={prodotti:[],tel:document.body.dataset.tel,ditta:''};$('#prodotti').innerHTML='<p class="nota">Non riesco a caricare i prodotti. Scrivi qui sotto che cosa ti serve e mandaci l’ordine lo stesso.</p><button class="btn piu" type="button" data-apri>Scrivi l’ordine</button>';foglio();return}
